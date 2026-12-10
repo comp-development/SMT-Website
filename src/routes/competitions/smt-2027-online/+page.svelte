@@ -10,119 +10,119 @@
   import TimelineElement from '$lib/components/timeline/TimelineElement.svelte'
   import HeaderButton from '$lib/components/HeaderButton.svelte'
   import QA from '$lib/components/FAQitem.svelte'
-  import Questions from '$lib/FAQ-smt-2026-online.json'
+  import Questions from '$lib/FAQ-smt-2027-online.json'
 
   let windowWidth
 
   const scheduleData = [
     ['Event', 'Time (PDT)', 'Students', 'Students', 'Students'],
     [
-      "<font style='font-size: 150%'>Problem of the Day</font><br>4/13 - 4/17<br><i style='font-size: 80%'>Unique and challenging problems leading up to the tournament</i>",
-      'Monday, 4/13',
+      "<font style='font-size: 150%'>Problem of the Day</font><br><i style='font-size: 80%'>Unique and challenging problems leading up to the tournament</i>",
+      'Monday',
       'PotD #1',
       'PotD #1',
       'PotD #1',
     ],
     [
-      "<font style='font-size: 150%'>Problem of the Day</font><br>4/13 - 4/17<br><i style='font-size: 80%'>Unique and challenging problems leading up to the tournament</i>",
-      'Tuesday, 4/14',
+      "<font style='font-size: 150%'>Problem of the Day</font><br><i style='font-size: 80%'>Unique and challenging problems leading up to the tournament</i>",
+      'Tuesday',
       'PotD #2',
       'PotD #2',
       'PotD #2',
     ],
     [
-      "<font style='font-size: 150%'>Problem of the Day</font><br>4/13 - 4/17<br><i style='font-size: 80%'>Unique and challenging problems leading up to the tournament</i>",
-      'Wednesday, 4/15',
+      "<font style='font-size: 150%'>Problem of the Day</font><br><i style='font-size: 80%'>Unique and challenging problems leading up to the tournament</i>",
+      'Wednesday',
       'PotD #3',
       'PotD #3',
       'PotD #3',
     ],
     [
-      "<font style='font-size: 150%'>Problem of the Day</font><br>4/13 - 4/17<br><i style='font-size: 80%'>Unique and challenging problems leading up to the tournament</i>",
-      'Thursday, 4/16',
+      "<font style='font-size: 150%'>Problem of the Day</font><br><i style='font-size: 80%'>Unique and challenging problems leading up to the tournament</i>",
+      'Thursday',
       'PotD #4',
       'PotD #4',
       'PotD #4',
     ],
     [
-      "<font style='font-size: 150%'>Problem of the Day</font><br>4/13 - 4/17<br><i style='font-size: 80%'>Unique and challenging problems leading up to the tournament</i>",
-      'Friday, 4/17',
+      "<font style='font-size: 150%'>Problem of the Day</font><br><i style='font-size: 80%'>Unique and challenging problems leading up to the tournament</i>",
+      'Friday',
       'PotD #5',
       'PotD #5',
       'PotD #5',
     ],
     [
-      "<font style='font-size: 150%'>Activities</font><br><i>4/18</i>",
-      'Saturday, 4/18',
+      "<font style='font-size: 150%'>Activities</font>",
+      'Saturday',
       'Puzzle Hunt',
       'Puzzle Hunt',
       'Puzzle Hunt',
     ],
     [
-      "<font style='font-size: 150%'>Activities</font><br><i>4/18</i>",
-      'Saturday, 4/18',
+      "<font style='font-size: 150%'>Activities</font>",
+      'Saturday',
       'Puzzle Hunt',
       'Puzzle Hunt',
       'Puzzle Hunt',
     ],
     [
-      "<font style='font-size: 150%'>Tournament Day</font><br><i>4/19</i>",
+      "<font style='font-size: 150%'>Tournament Day</font>",
       '9:15 AM',
       'Opening Ceremony',
       'Opening Ceremony',
       'Opening Ceremony',
     ],
     [
-      "<font style='font-size: 150%'>Tournament Day</font><br><i>4/19</i>",
+      "<font style='font-size: 150%'>Tournament Day</font>",
       '9:30 AM',
       'Power Round',
       'Power Round',
       'Power Round',
     ],
     [
-      "<font style='font-size: 150%'>Tournament Day</font><br><i>4/19</i>",
+      "<font style='font-size: 150%'>Tournament Day</font>",
       '11:00 AM',
       'Team Round',
       'Team Round',
       'Team Round',
     ],
     [
-      "<font style='font-size: 150%'>Tournament Day</font><br><i>4/19</i>",
+      "<font style='font-size: 150%'>Tournament Day</font>",
       '12:00 PM',
       'Lunch Break',
       'Lunch Break',
       'Lunch Break',
     ],
     [
-      "<font style='font-size: 150%'>Tournament Day</font><br><i>4/19</i>",
+      "<font style='font-size: 150%'>Tournament Day</font>",
       '1:00 PM',
       'Subject Test #1',
       'Subject Test #1',
       'General Test',
     ],
     [
-      "<font style='font-size: 150%'>Tournament Day</font><br><i>4/19</i>",
+      "<font style='font-size: 150%'>Tournament Day</font>",
       '2:00 PM',
       'Subject Test #2',
       'Subject Test #2',
       'General Test',
     ],
     [
-      "<font style='font-size: 150%'>Tournament Day</font><br><i>4/19</i>",
+      "<font style='font-size: 150%'>Tournament Day</font>",
       '3:00 PM',
       'Break',
       'Break',
       'Break',
     ],
     [
-      "<font style='font-size: 150%'>Tournament Day</font><br><i>4/19</i>",
+      "<font style='font-size: 150%'>Tournament Day</font>",
       '3:30 PM',
       'Guts Round',
       'Guts Round',
       'Guts Round',
     ],
     [
-      "<font style='font-size: 150%'>Awards Ceremony</font><br><i>4/26</i>",
+      "<font style='font-size: 150%'>Awards Ceremony</font>",
       '5:00 PM',
       'Awards',
       'Awards',
@@ -194,14 +194,14 @@
 </script>
 
 <svelte:head>
-  <title>SMT 2026 Online</title>
+  <title>SMT 2027 Online</title>
 </svelte:head>
 
 <svelte:window bind:innerWidth={windowWidth} />
 
 <br /><br />
 <Heading
-  text="Stanford Math Tournament 2026 Online"
+  text="Stanford Math Tournament 2027 Online"
   size={4}
   textColor="var(--heading-color)"
 />
@@ -210,12 +210,12 @@
   <PanelBox>
     <div style="padding: 10px;">
       <p>
-        <strong>DATE:</strong> April 19, 2026 <br />
+        <strong>DATE:</strong> Coming out soon <br />
         <strong>LOCATION:</strong> Online <br />
         <strong>WHO:</strong> Students in high school and below, from anywhere
         in the world.* <br />
         <strong>TEAM SIZE:</strong> 5-6 <br />
-        <strong>COST:</strong> $25-$35 per student** (see timeline below) <br />
+        <strong>COST:</strong> $25-$35 per student** <br />
         <br />
         *The team formation rules for our in-person tournament do not apply here.
         Any students in high school or below can register with any team, or as an
@@ -223,10 +223,9 @@
         **Humanitix charges around $2.00 per student in service fees.
         <br />
         <br />
-        <!-- <b>Registration for SMT 2026 Online is not yet open. It will open in late January on <a href={formLink} target="_blank">COMP.mt</a>.</b> -->
-
+        <b>Registration for SMT 2027 Online isn't open yet.</b>
       </p>
-      <!-- Uncomment this once applications are open -->
+      <!-- Uncomment this once applications are open
       <HeaderButton
         text="Register for SMT Online!"
         href={formLink}
@@ -234,6 +233,7 @@
         isSmall
         centered
       />
+      -->
     </div>
   </PanelBox>
 </div>
@@ -267,47 +267,7 @@
     </PanelBox>
 </div>-->
 
-<Heading text="Registration Timeline" size={2.5} />
-
-<Timeline width="60%">
-  <TimelineElement>
-    <strong>Early February:</strong> Registration opens on
-    <a href={formLink} target="_blank">COMP.MT</a>
-    <!-- <br /> -->
-    <!-- <Link
-             url="https://docs.google.com/forms/d/e/1FAIpQLScyywaWqPFLnGATcamhA_XGwfREfsu6qMkB5fx2LLUk9GRKOA/viewform?usp=share_link"
-             text="Link to registration form"
-             /> -->
-  </TimelineElement>
-  <!--
-  <TimelineElement>
-    <strong>March 7, 2026 at 11:59 PM PT:</strong> Early Bird ($15/student) registration
-    deadline.
-  </TimelineElement>
-  -->
-  <TimelineElement>
-    <strong>February 21, 2026 at 11:59 PM PT:</strong> Early Bird ($25/student) registration
-    deadline.
-  </TimelineElement>
-  <TimelineElement>
-    <strong>March 24, 2026 at 11:59 PM PT:</strong> Regular ($30/student) registration
-    deadline.
-  </TimelineElement>
-  <TimelineElement>
-    <strong>April 12, 2026 at 11:59 PM PT:</strong> Late ($35/student) registration
-    deadline and deadline for adding students to teams. Teams
-    are frozen on COMP (our online test-taking software).
-  </TimelineElement>
-  <TimelineElement>
-    <strong>April 18, 2026:</strong> SMT Online Puzzle Hunt
-  </TimelineElement>
-  <TimelineElement>
-    <strong>April 19, 2026:</strong> SMT Online
-  </TimelineElement>
-  <TimelineElement>
-    <strong>April 26, 2026:</strong> SMT Online Awards
-  </TimelineElement>
-</Timeline>
+<!-- Registration Timeline hidden until SMT 2027 Online dates and registration are live -->
 
 <Heading text="Contest Schedule" size={2.5} style="margin-top: 5rem" />
 <div class="schedule-wrapper section-wrapper">
@@ -316,9 +276,10 @@
       <FormattedTable data={scheduleData} colStyles={scheduleStyles} />
       <p style="margin-top: 2px; margin-bottom: 0px;">
         <i>
-          *All times are in PDT. Schedule and activities subject to change. Note
-          that there is built-in buffer time to explain instructions and assist
-          with technical difficulties.
+          *Dates and final schedule coming out soon. All times are in PDT.
+          Schedule and activities subject to change. Note that there is built-in
+          buffer time to explain instructions and assist with technical
+          difficulties.
         </i>
       </p>
     </PanelBox>
@@ -414,8 +375,8 @@
     </ul>
 
     <p>
-      Affected participants will be contacted by Wednesday, April 22, and must
-      submit satisfactory recordings within 48 hours.
+      Affected participants will be contacted shortly after the tournament, and
+      must submit satisfactory recordings within 48 hours.
     </p>
 
     <p>

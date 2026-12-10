@@ -10,7 +10,7 @@
   import TimelineElement from '$lib/components/timeline/TimelineElement.svelte'
   import HeaderButton from '$lib/components/HeaderButton.svelte'
   import QA from '$lib/components/FAQitem.svelte'
-  import Questions from '$lib/FAQ-smt-2026.json'
+  import Questions from '$lib/FAQ-smt-2027.json'
 
   let windowWidth
 
@@ -20,7 +20,7 @@
     ['Event', 'Time', 'Students', 'Students', 'Students', 'Students', 'Parents/Coaches'],
    
     [
-      "<font style='font-size: 150%'>Friday Fun Functions [ƒ<sup>3</sup>]</font><br>4/17<br><i style='font-size: 80%'>Optional Social<br>Events</i>",
+      "<font style='font-size: 150%'>Friday Fun Functions [ƒ<sup>3</sup>]</font><br><i style='font-size: 80%'>Optional Social<br>Events</i>",
       '3:30 PM',
       'Early Check-In',
       'Early Check-In',
@@ -29,7 +29,7 @@
       'Early Check-In',
     ],
     [
-      "<font style='font-size: 150%'>Friday Fun Functions [ƒ<sup>3</sup>]</font><br>4/17<br><i style='font-size: 80%'>Optional Social<br>Events</i>",
+      "<font style='font-size: 150%'>Friday Fun Functions [ƒ<sup>3</sup>]</font><br><i style='font-size: 80%'>Optional Social<br>Events</i>",
       '4:30 PM',
       'Dunk SMT!',
       'Puzzlehunt',
@@ -38,7 +38,7 @@
       'Stanford Tours',
     ],
     [
-      "<font style='font-size: 150%'>Friday Fun Functions [ƒ<sup>3</sup>]</font><br>4/17<br><i style='font-size: 80%'>Optional Social<br>Events</i>",
+      "<font style='font-size: 150%'>Friday Fun Functions [ƒ<sup>3</sup>]</font><br><i style='font-size: 80%'>Optional Social<br>Events</i>",
       '5:30 PM',
       'Knot Tying',
       'Puzzlehunt',
@@ -47,7 +47,7 @@
       'Unstructured Time',
     ],
     [
-      "<font style='font-size: 150%'>Friday Fun Functions [ƒ<sup>3</sup>]</font><br>4/17<br><i style='font-size: 80%'>Optional Social<br>Events</i>",
+      "<font style='font-size: 150%'>Friday Fun Functions [ƒ<sup>3</sup>]</font><br><i style='font-size: 80%'>Optional Social<br>Events</i>",
       '7:00 PM',
       'Dinner',
       'Dinner',
@@ -56,7 +56,7 @@
       'Dinner',
     ],
     [
-      "<font style='font-size: 150%'>Friday Fun Functions [ƒ<sup>3</sup>]</font><br>4/17<br><i style='font-size: 80%'>Optional Social<br>Events</i>",
+      "<font style='font-size: 150%'>Friday Fun Functions [ƒ<sup>3</sup>]</font><br><i style='font-size: 80%'>Optional Social<br>Events</i>",
       '8:00 PM',
       'Board Games',
       'Board Games',
@@ -65,7 +65,7 @@
       'Integration Bee Qualifiers',
     ],
     [
-      "<font style='font-size: 150%'>Saturday Tournament</font><br>4/18<br><i style='font-size: 80%'>Tournament Day</i>",
+      "<font style='font-size: 150%'>Saturday Tournament</font><br><i style='font-size: 80%'>Tournament Day</i>",
       '7:00 AM',
       'Check-In',
       'Check-In',
@@ -74,7 +74,7 @@
       'Check-In',
     ],
     [
-      "<font style='font-size: 150%'>Saturday Tournament</font><br>4/18<br><i style='font-size: 80%'>Tournament Day</i>",
+      "<font style='font-size: 150%'>Saturday Tournament</font><br><i style='font-size: 80%'>Tournament Day</i>",
       '8:00 AM',
       'Opening Ceremony',
       'Opening Ceremony',
@@ -83,7 +83,7 @@
       'Opening Ceremony',
     ],
     [
-      "<font style='font-size: 150%'>Saturday Tournament</font><br>4/18<br><i style='font-size: 80%'>Tournament Day</i>",
+      "<font style='font-size: 150%'>Saturday Tournament</font><br><i style='font-size: 80%'>Tournament Day</i>",
       '8:30 AM',
       'Power Round',
       'Power Round',
@@ -93,7 +93,7 @@
     ],
   
     [
-      "<font style='font-size: 150%'>Saturday Tournament</font><br>4/18<br><i style='font-size: 80%'>Tournament Day</i>",
+      "<font style='font-size: 150%'>Saturday Tournament</font><br><i style='font-size: 80%'>Tournament Day</i>",
       '10:00 AM',
       'Team Round',
       'Team Round',
@@ -102,7 +102,7 @@
       'Unstructured Time',
     ],
     [
-      "<font style='font-size: 150%'>Saturday Tournament</font><br>4/18<br><i style='font-size: 80%'>Tournament Day</i>",
+      "<font style='font-size: 150%'>Saturday Tournament</font><br><i style='font-size: 80%'>Tournament Day</i>",
       '11:00 AM',
       'Lunch Break',
       'Lunch Break',
@@ -111,7 +111,7 @@
       'Lunch Break',
     ],
     [
-      "<font style='font-size: 150%'>Saturday Tournament</font><br>4/18<br><i style='font-size: 80%'>Tournament Day</i>",
+      "<font style='font-size: 150%'>Saturday Tournament</font><br><i style='font-size: 80%'>Tournament Day</i>",
       '12:00 PM',
       'Subject Test #1',
       'Subject Test #1',
@@ -120,7 +120,7 @@
       'Student Panel',
     ],
     [
-      "<font style='font-size: 150%'>Saturday Tournament</font><br>4/18<br><i style='font-size: 80%'>Tournament Day</i>",
+      "<font style='font-size: 150%'>Saturday Tournament</font><br><i style='font-size: 80%'>Tournament Day</i>",
       '1:00 PM',
       'Subject Test #2',
       'Subject Test #2',
@@ -129,7 +129,7 @@
       'Unstructured Time',
     ],
     [
-      "<font style='font-size: 150%'>Saturday Tournament</font><br>4/18<br><i style='font-size: 80%'>Tournament Day</i>",
+      "<font style='font-size: 150%'>Saturday Tournament</font><br><i style='font-size: 80%'>Tournament Day</i>",
       '2:00 PM',
       'Break',
       'Break',
@@ -138,7 +138,7 @@
       'Unstructured Time',
     ],
     [
-      "<font style='font-size: 150%'>Saturday Tournament</font><br>4/18<br><i style='font-size: 80%'>Tournament Day</i>",
+      "<font style='font-size: 150%'>Saturday Tournament</font><br><i style='font-size: 80%'>Tournament Day</i>",
       '2:20 PM',
       'Guts Round',
       'Guts Round',
@@ -147,7 +147,7 @@
       'Guts Scoreboard Livestream',
     ],
     [
-      "<font style='font-size: 150%'>Saturday Tournament</font><br>4/18<br><i style='font-size: 80%'>Tournament Day</i>",
+      "<font style='font-size: 150%'>Saturday Tournament</font><br><i style='font-size: 80%'>Tournament Day</i>",
       '4:00 PM',
       'Break',
       'Break',
@@ -156,7 +156,7 @@
       'Unstructured Time',
     ],
     [
-      "<font style='font-size: 150%'>Saturday Tournament</font><br>4/18<br><i style='font-size: 80%'>Tournament Day</i>",
+      "<font style='font-size: 150%'>Saturday Tournament</font><br><i style='font-size: 80%'>Tournament Day</i>",
       '4:30 PM',
       'Guest Speaker',
       'Integration Bee Finals',
@@ -165,7 +165,7 @@
       'Guest Speaker / Integration Bee Finals',
     ],
     [
-      "<font style='font-size: 150%'>Saturday Tournament</font><br>4/18<br><i style='font-size: 80%'>Tournament Day</i>",
+      "<font style='font-size: 150%'>Saturday Tournament</font><br><i style='font-size: 80%'>Tournament Day</i>",
       '6:00 PM',
       'Awards',
       'Awards',
@@ -235,7 +235,8 @@
     'width: 1 px',
   ]
 
-  const formLink = 'https://docs.google.com/forms/d/e/1FAIpQLScSIsZtoJR4Ur0xwXUjCmZWpdyhauyxGj5R5IffHkLxxvJiUg/viewform'
+  // TODO: Add SMT 2027 application form link once applications open
+  // const formLink = ''
 </script>
 
 <svelte:head>
@@ -255,7 +256,7 @@
   <PanelBox>
     <div style="padding: 10px;">
       <p>
-        <strong>DATE:</strong> April 10-11, 2027 <br />
+        <strong>DATE:</strong> Coming out soon <br />
         <strong>LOCATION:</strong> Stanford University <br />
         <strong>WHO:</strong> High School students residing within the United
         States <br />
@@ -263,19 +264,21 @@
         <strong>COST:</strong> $30 per student* (Includes a t-shirt, dinner on Friday, and lunch on Saturday. Financial aid available upon
         request!) <br />
       </p>
+      <!-- Uncomment once SMT 2027 applications are open
       <div style="display: flex; gap: 16px; justify-content: center; align-items: center; margin: 10px 0;">
-        <!-- <HeaderButton
+        <HeaderButton
           text="Apply for SMT In-Person!"
           href={formLink}
           newTab="true"
           isSmall
-        /> -->
-        <!-- <HeaderButton
+        />
+        <HeaderButton
           text="Register for SMT Online!"
           href="/competitions/smt-2027-online"
           isSmall
         />
-      </div> -->
+      </div>
+      -->
 
       <p>
       <br />
@@ -288,6 +291,9 @@
       </i> <br />
       <br />
       *Humanitix charges around $2.00 per student in service fees.
+      <br />
+      <br />
+      <b>Applications for SMT 2027 aren't open yet.</b>
       </p>
     </div>
   </PanelBox>
@@ -299,12 +305,12 @@
     <div style="padding: 10px;">
       <p>
         SMT 2027 will be inviting <b>800 students</b> (~130-160 teams) from
-        around the United States to compete in-person at Stanford. We are now
-        accepting applications
-        for our in-person tournament from
+        around the United States to compete in-person at Stanford. Applications
+        aren't open yet. Once open, we will accept applications for our
+        in-person tournament from
         <b>schools, local mathematical organizations, and individuals</b>
         from the United States. Students who are unable to participate in-person
-        are invited to register for our
+        are invited to check out our
         <a href="/competitions/smt-2027-online">online tournament</a>.
       </p>
 
@@ -365,7 +371,6 @@
           made by SMT are final and non-negotiable.</i
         >
       </p>
-      <p style="font-size: 0.8em;"><i>Last updated on 12/2/2025</i></p>
     </div>
   </PanelBox>
 </div>
@@ -383,46 +388,7 @@
 </div>
 <br />
 -->
-<Heading text="Registration Timeline" size={2.5} />
-
-<Timeline width="60%">
-  <TimelineElement>
-    <strong>December 3, 2025:</strong> In-person application form opens
-    <a href={formLink} target="_blank">here</a>
-    <!-- <br /> -->
-    <!-- <Link
-             url="https://docs.google.com/forms/d/e/1FAIpQLScyywaWqPFLnGATcamhA_XGwfREfsu6qMkB5fx2LLUk9GRKOA/viewform?usp=share_link"
-             text="Link to registration form"
-             /> -->
-  </TimelineElement>
-  <TimelineElement>
-    <strong>February 18, 2026 at 11:59 PM PT:</strong> Application deadline
-  </TimelineElement>
-  <TimelineElement>
-    <strong>February 24, 2026:</strong> Announcement of teams selected for in-person
-    competition
-  </TimelineElement>
-  <TimelineElement>
-    <strong>March 13, 2026:</strong> Deadline for selected teams to register & confirm
-    their spots
-  </TimelineElement>
-  <!--<TimelineElement>
-        <strong>March 29, 2024:</strong> Deadline for proof of travel and housing.
-    </TimelineElement>
-    <TimelineElement>
-        <strong>April 1, 2024:</strong> Deadline for student waiver submission.
-    </TimelineElement>
--->
-<TimelineElement>
-  <strong>April 3, 2026:</strong> Deadline for Editing Registration Information (Teams Frozen on COMP) 
-</TimelineElement>
-  <TimelineElement>
-    <strong>April 17, 2026:</strong> Optional Social Activities
-  </TimelineElement>
-  <TimelineElement>
-    <strong>April 18, 2026:</strong> SMT Tournament Day
-  </TimelineElement>
-</Timeline>
+<!-- Registration Timeline hidden until SMT 2027 dates and application form are live -->
 
 <Heading text="Contest Schedule" size={2.5} style="margin-top: 5rem" />
 <div class="schedule-wrapper section-wrapper">
@@ -431,9 +397,9 @@
       <FormattedTable data={scheduleData} colStyles={scheduleStyles} />
       <p style="margin-top: 2px; margin-bottom: 0px;">
         <i>
-          *Schedule and activities subject to change. Note that there is
-          built-in buffer time to explain instructions and assist with technical
-          difficulties.
+          *Dates and final schedule coming out soon. Schedule and activities
+          subject to change. Note that there is built-in buffer time to explain
+          instructions and assist with technical difficulties.
         </i>
       </p>
     </PanelBox>
