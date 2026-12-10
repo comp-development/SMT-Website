@@ -35,14 +35,14 @@
             hasSubPages: false,
         },*/
     {
-      path: '/competitions/smt-2026',
-      text: 'SMT 2026',
+      path: '/competitions/smt-2027',
+      text: 'SMT 2027',
       hasSubPages: true,
       subPages: [
-        { path: '/competitions/smt-2026', text: 'SMT 2026 @ Stanford' },
+        { path: '/competitions/smt-2027', text: 'SMT 2027 @ Stanford' },
         {
-          path: '/competitions/smt-2026-online',
-          text: 'SMT 2026 Online',
+          path: '/competitions/smt-2027-online',
+          text: 'SMT 2027 Online',
         },
       ],
     }, {path: '/competitions/sm3-2026', text: 'SM3 2026', hasSubPages: false}, {path:'/puzzlehunt', text: 'Puzzlehunt', hasSubPages: false},

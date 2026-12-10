@@ -85,12 +85,12 @@
         globally.
       </p>
       <p class="descript">
-        <i>Apply to attend SMT 2026 below!</i>
+        <i>Applications for SMT 2027 aren't open yet.</i>
       </p>
       <!--change to something better later -->
       <HeaderButton
-        text="Apply for SMT!"
-        href={'/competitions/smt-2026'}
+        text="SMT 2027!"
+        href={'/competitions/smt-2027'}
         isSmall
       />
       <br />
@@ -157,14 +157,13 @@
       <h2>SMT</h2>
       <p>
         The Stanford Math Tournament (SMT) is a contest organized by Stanford
-        students, held on Stanford’s campus. In 2026, SMT will be held on <b
-          >April 17-18, 2026</b
-        > for ~800 high school contestants from around the United States.
+        students, held on Stanford’s campus for ~800 high school contestants
+        from around the United States. Dates for SMT 2027 are coming out soon!
       </p>
       <div style="margin-top: 10px;">
         <HeaderButton
-          href="/competitions/smt-2026"
-          text="Go to SMT 2026"
+          href="/competitions/smt-2027"
+          text="Go to SMT 2027"
           isSmall={true}
         />
       </div>
@@ -181,7 +180,7 @@
       </p>
       <div style="margin-top: 10px;">
         <HeaderButton
-          href="/competitions/smt-2025-online"
+          href="/competitions/smt-2027-online"
           text="Learn More"
           isSmall={true}
         />
