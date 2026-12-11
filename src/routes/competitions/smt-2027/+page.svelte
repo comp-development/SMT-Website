@@ -235,7 +235,7 @@
     'width: 1 px',
   ]
 
-  const formLink = 'https://docs.google.com/forms/d/e/1FAIpQLScSIsZtoJR4Ur0xwXUjCmZWpdyhauyxGj5R5IffHkLxxvJiUg/viewform'
+  // const formLink = 'https://docs.google.com/forms/d/e/1FAIpQLScSIsZtoJR4Ur0xwXUjCmZWpdyhauyxGj5R5IffHkLxxvJiUg/viewform'
 </script>
 
 <svelte:head>
