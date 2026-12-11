@@ -673,11 +673,11 @@
         }
     },
     {
-        "displayname": "Raina Yang",
+        "displayname": "Ruogu Huskymail",
         "pic1path": "about-us-images/serious/Raina_Yang.jpg",
-        "bio": "Raina is a sophomore studying EE & TAPS. If you don't see her sorting out SMT logistics she is probably either trying and failing to run DMX cables through an ETC Source 4 on the third electric of Memaud or carving wooden fish with the new CNC router in the TAPS lower shop.",
+        "bio": "Ruogu is a sophomore studying EE & TAPS. If you don't see her sorting out SMT logistics she is probably either trying and failing to run DMX cables through an ETC Source 4 on the third electric of Memaud or carving wooden fish with the new CNC router in the TAPS lower shop.",
         "first": "Ruogu",
-        "last": "Yang",
+        "last": "Huskymail",
         "pic2path": "about-us-images/silly/Raina_Yang.jpg",
         "leadstatus": "current-lead",
         "positions": {
@@ -699,11 +699,11 @@
     },
     {
       "displayname": "Angela Zhang",
-      "pic1path": "SMT_red.png",
-      "bio": "",
+      "pic1path": "about-us-images/serious/Angela_Zhang.jpg",
+      "bio": "Angela is a freshman interested in math, physics, and engineering. Outside of SMT, she enjoys napping, yapping, hiking with friends, crocheting, and consuming and/or making fun drinks.",
       "first": "Angela",
       "last": "Zhang",
-      "pic2path": "SMT_red.png",
+      "pic2path": "about-us-images/silly/Angela_Zhang.jpg",
       "leadstatus": "non-lead",
       "positions": {
           "pw": "MEMBERS",
