@@ -7,6 +7,7 @@
 <svelte:head><title>Puzzlehunt · SMT</title></svelte:head>
 <div class="wrap page">
   <Intro
+    fullWidth
     title="Puzzlehunt"
     image={current.track}
     intro="We run the SMT Puzzlehunt the Friday before SMT, during SM3 and at Stanford Admit Weekend."

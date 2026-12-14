@@ -18,6 +18,12 @@
   }
   let role = 'org'
   let profile, selected
+  let previewed = new Set()
+
+  // Load alternate photos only for members the visitor interacts with.
+  function preview(person) {
+    if (!previewed.has(person)) previewed = new Set(previewed).add(person)
+  }
 
   function priority(person, tab) {
     const status =
@@ -79,21 +85,45 @@
       <section>
         <h2>{group[role]}</h2>
         <div class="people">
-          {#each people as person}
+          {#each people as person (person)}
             <button
               class="person"
               aria-haspopup="dialog"
+              on:pointerenter={() => preview(person)}
+              on:focus={() => preview(person)}
               on:click={() => show(person)}
             >
-              <img
-                loading="lazy"
-                src={'/' + person.pic1path}
-                alt=""
-                width="180"
-                height="180"
-              />
-              <span class="display">{person.displayname}</span>
-              <small>{departments(person)}</small>
+              <span class="card" class:flippable={person.bio}>
+                <span class="front">
+                  <img
+                    loading="lazy"
+                    src={'/' + person.pic1path}
+                    alt=""
+                    width="180"
+                    height="180"
+                  />
+                  <span class="display">{person.displayname}</span>
+                  <small>{departments(person)}</small>
+                </span>
+                {#if person.bio}
+                  <span class="back" aria-hidden="true">
+                    <span class="signature">
+                      <span class="portrait">
+                        {#if previewed.has(person)}
+                          <img
+                            src={'/' + (person.pic2path || person.pic1path)}
+                            alt=""
+                            width="90"
+                            height="90"
+                          />
+                        {/if}
+                      </span>
+                      <span>{person.displayname}</span>
+                    </span>
+                    {person.bio}
+                  </span>
+                {/if}
+              </span>
             </button>
           {/each}
         </div>
@@ -157,24 +187,67 @@
   }
   .people {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
     gap: clamp(24px, 2.7vw, 44px) clamp(16px, 2vw, 32px);
     margin-top: clamp(16px, 1.55vw, 24px);
-    align-items: start;
   }
   .person {
+    min-width: 0;
+    text-align: left;
+    perspective: 950px;
+    container-type: inline-size;
+  }
+  .card {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 430ms cubic-bezier(0.25, 0.7, 0.25, 1);
+  }
+  .front,
+  .back {
+    grid-area: 1 / 1;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .front {
     display: flex;
     flex-direction: column;
-    text-align: left;
-    min-width: 0;
     gap: 5px;
   }
-  .person:hover .display,
-  .person:focus-visible .display {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-    text-decoration-color: var(--highlight);
-    text-decoration-thickness: 3px;
+  .back {
+    transform: rotateY(180deg);
+    background: var(--tint);
+    border-radius: 3px;
+    padding: 6%;
+    font-size: clamp(14px, 6.3cqw, 16px);
+    line-height: 1.38;
+    overflow-wrap: anywhere;
+  }
+  .signature {
+    display: flex;
+    align-items: center;
+    font: 800 clamp(18px, 9cqw, 24px) / 1.04 var(--serif);
+    letter-spacing: -0.035em;
+    gap: 6%;
+    margin-bottom: 6%;
+  }
+  .portrait {
+    flex: none;
+    width: 35%;
+    aspect-ratio: 1;
+    transform: rotate(-4deg);
+    background: var(--paper);
+    padding: 3px;
+  }
+  .person:focus-visible .flippable {
+    transform: rotateY(180deg);
+  }
+  @media (hover: hover) {
+    .person:hover .flippable {
+      transform: rotateY(180deg);
+    }
   }
   img {
     object-fit: cover;
@@ -184,6 +257,8 @@
   }
   .person img {
     width: 100%;
+  }
+  .front img {
     margin-bottom: 8px;
   }
   .display {
@@ -212,11 +287,6 @@
     margin-top: 18px;
     overflow-wrap: anywhere;
   }
-  @media (max-width: 1130px) {
-    .people {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
-  }
   @media (max-width: 930px) {
     .filters {
       display: none;
@@ -243,14 +313,16 @@
       right: 5px;
       pointer-events: none;
     }
-    .people {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
   }
   @media (max-width: 600px) {
     .people {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 24px 16px;
+    }
+    .back {
+      position: absolute;
+      inset: 0;
+      overflow: auto;
     }
     .display {
       font-size: clamp(19px, 5.2vw, 23px);
@@ -258,7 +330,7 @@
     small {
       font-size: 13px;
     }
-    .person img {
+    .front img {
       margin-bottom: 5px;
     }
   }

@@ -1,14 +1,58 @@
 <script>
   import { current, editions } from '$lib/editions'
+  import { onMount } from 'svelte'
   import { afterNavigate } from '$app/navigation'
   let expanded = false
-  afterNavigate(() => (expanded = false))
+  let article, menuButton, nav
+  let guideSections
+  let active = 'overview'
+  let pinned = false
   export let title
   export let questions
   export let sections
   export let year
   export let online = false
   export let middle = false
+  $: contents = [...sections, ['faq', 'FAQ']]
+  $: activeLabel = contents.find(([id]) => id === active)?.[1]
+
+  function updateSection() {
+    if (!guideSections?.length) return
+    const readingLine = Math.max(96, window.innerHeight / 3)
+    let currentSection = guideSections[0]
+    for (const section of guideSections) {
+      if (section.getBoundingClientRect().top > readingLine) break
+      currentSection = section
+    }
+    active =
+      window.scrollY + window.innerHeight >=
+      document.documentElement.scrollHeight - 1
+        ? 'faq'
+        : currentSection.id
+    pinned = article.getBoundingClientRect().top <= 80
+  }
+
+  afterNavigate(() => {
+    expanded = false
+    updateSection()
+  })
+  onMount(() => {
+    guideSections = article.querySelectorAll(':scope > section[id]')
+    updateSection()
+    const observer = new ResizeObserver(updateSection)
+    observer.observe(article)
+    return () => observer.disconnect()
+  })
+
+  function closeMenu(event) {
+    if (expanded && event.key === 'Escape') {
+      expanded = false
+      menuButton.focus()
+    }
+  }
+  function closeOutside(event) {
+    if (expanded && !nav.contains(event.target)) expanded = false
+  }
   $: archived = middle || year !== current.year
   $: image = middle
     ? editions.SM3[year]?.crest ?? '/SM3OFFICIALLOGO_vectorized.svg'
@@ -22,6 +66,13 @@
     : 'Compete in person at Stanford with 800 US high school students in team and individual rounds.'
 </script>
 
+<svelte:window
+  on:scroll={updateSection}
+  on:resize={updateSection}
+  on:keydown={closeMenu}
+  on:focusin={closeOutside}
+  on:click={closeOutside}
+/>
 <svelte:head><title>{title}</title></svelte:head>
 <div class="wrap page">
   <div class="masthead" class:illustrated={image}>
@@ -33,15 +84,17 @@
     <p>{intro}</p>
   </div>
   <div class="guide">
-    <nav aria-label="On this page">
+    <nav aria-label="On this page" class:pinned bind:this={nav}>
       <div class="jump">
         <button
           type="button"
+          bind:this={menuButton}
           aria-expanded={expanded}
           aria-controls="guide-links"
           on:click={() => (expanded = !expanded)}
         >
-          On this page
+          {#if pinned}<span class="marker">{activeLabel}</span>{:else}On this
+            page{/if}
           <svg aria-hidden="true" width="14" height="9" viewBox="0 0 14 9">
             <path
               d="M1 1 7 7 13 1"
@@ -56,22 +109,27 @@
           >{/if}
       </div>
       <div class="links" id="guide-links" class:expanded>
-        {#each sections as [id, name]}<a
+        {#each contents as [id, name]}<a
             href={'#' + id}
-            on:click={() => (expanded = false)}>{name}</a
+            aria-current={id === active ? 'location' : undefined}
+            on:click={() => (expanded = false)}
+            ><span class:marker={id === active}>{name}</span></a
           >{/each}
-        <a href="#faq" on:click={() => (expanded = false)}>FAQ</a>
         <a href="/rules">Rules ↗</a><a href="/past-tests/problems"
           >Past problems ↗</a
         >
-        {#if !archived}
+        {#if archived}
+          <a class="archive-link related" href="/past-tests/problems#events"
+            >All past tournaments</a
+          >
+        {:else}
           <a class="related" href={online ? current.campus : current.online}
             >{online ? 'See SMT at Stanford' : 'See SMT Online'}</a
           >
         {/if}
       </div>
     </nav>
-    <article>
+    <article bind:this={article}>
       <slot />
       <section id="faq">
         <h2>FAQ</h2>
@@ -164,7 +222,8 @@
     font-size: 16px;
     font-weight: 700;
   }
-  .jump button {
+  .jump button,
+  .archive-link {
     display: none;
   }
   nav a {
@@ -176,6 +235,17 @@
   nav a:hover,
   .related {
     text-decoration: underline;
+  }
+  .marker {
+    background: linear-gradient(
+      transparent 55%,
+      var(--accent) 55% 95%,
+      transparent 95%
+    );
+    padding-inline: 3px;
+    margin-inline: -3px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
   }
   .jump a:before {
     content: '←';
@@ -309,7 +379,9 @@
       padding-top: 0;
     }
     nav {
-      position: static;
+      top: 0;
+      z-index: 2;
+      background: var(--paper);
       border-bottom: 1px solid var(--ink);
       margin-bottom: 26px;
       font-size: 15px;
@@ -327,9 +399,17 @@
       gap: 10px;
       padding: 13px 0;
       flex: 1;
+      text-align: left;
+      line-height: 1.55;
     }
-    .jump:has(a) button {
+    nav:not(.pinned) .jump:has(a) button {
       flex: none;
+    }
+    .pinned .jump a {
+      display: none;
+    }
+    .pinned .archive-link {
+      display: block;
     }
     .jump a {
       border-bottom: none;
@@ -343,9 +423,21 @@
     .links:not(.expanded) {
       display: none;
     }
+    .links.expanded {
+      position: absolute;
+      width: 100%;
+      background: var(--paper);
+      max-height: 60dvh;
+      overflow: auto;
+      border-bottom: var(--edge);
+    }
     .links a {
+      padding-inline: 5px;
       border-bottom: 0;
       border-top: 1px solid var(--line);
+    }
+    article :global(section[id]) {
+      scroll-margin-top: 74px;
     }
     article :global(dl div) {
       grid-template-columns: 95px 1fr;

@@ -3,6 +3,7 @@
   export let intro = ''
   export let image = ''
   export let alt = ''
+  export let fullWidth = false
 </script>
 
 <div class="intro">
@@ -10,7 +11,7 @@
     <h1>{title}</h1>
     {#if image}<img src={image} {alt} />{/if}
   </div>
-  {#if intro}<p class="lead">{intro}</p>{/if}
+  {#if intro}<p class="lead" class:fullWidth>{intro}</p>{/if}
   <slot />
 </div>
 
@@ -35,6 +36,9 @@
     color: var(--copy);
     margin-top: 14px;
     text-wrap: pretty;
+  }
+  .fullWidth {
+    max-width: none;
   }
   img {
     width: clamp(52px, 6vw, 95px);
