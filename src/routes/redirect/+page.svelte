@@ -1,26 +1,17 @@
-<script context="module">
-  export async function load({ url }) {
-    const link = url.searchParams.get('link')
-    const get =
-      url.searchParams.get('get').replace('%26', '&') +
-      '&link=' +
-      link.replace('&', '%26')
-
-    if (url.searchParams.get('get')) {
-      await fetch(get, {
-        method: 'GET',
-      })
-    }
-    if (link) {
-      return {
-        status: 302,
-        redirect: link,
-      }
-    } else {
-      return {
-        status: 302,
-        redirect: 'https://StanfordMathTournament.org',
-      }
-    }
-  }
+<script>
+  import Intro from '$lib/components/Intro.svelte'
 </script>
+
+<svelte:head><title>Stanford Math Tournament</title></svelte:head>
+<div class="wrap page">
+  <Intro
+    title="Stanford Math Tournament"
+    intro="Looking for a tournament or a past problem?"
+  />
+  <div class="actions">
+    <a href="/" class="button">Visit SMT</a><a
+      href="/past-tests/problems"
+      class="text-link">Browse past problems</a
+    >
+  </div>
+</div>

@@ -1,136 +1,204 @@
-<script context="module">
-  export const prerender = true
-</script>
-
 <script>
-  import FlexBox from '$lib/components/FlexBox.svelte'
-  import Person from '$lib/components/Person.svelte'
-  import Members from '$lib/Members_2027.json'
-  import Titles from '$lib/Titles.json'
-  import Heading from '$lib/components/Heading.svelte'
-  import Tabs from '$lib/components/Tabs.svelte'
-  import { LightenDarkenColor } from '$lib/utils/Colors.svelte'
+  import Intro from '$lib/components/Intro.svelte'
+  import members from '$lib/Members_2027.json'
+  import titles from '$lib/Titles.json'
 
-  // List of tab items with labels, values and assigned components
-  let items = [
-    { label: 'All Members', role: 'org', value: 1, hex: '#8f5050' },
-    {
-      label: 'Tournament Development',
-      role: 'td',
-      value: 7,
-      hex: '#ad6c6c',
-    },
-    { label: 'Problem Writing', role: 'pw', value: 5, hex: '#c08f8f' },
-    { label: 'Technology', role: 't', value: 6, hex: '#d5b4b4' },
-    { label: "Leadership Emeritus", role: "le", value: 8, hex: "#efcbcc" },
-  ]
-
-  let roles = {
-    pw: 'Problem Writing',
-    t: 'Tech',
-    //d: "Design",
+  const roles = {
+    org: 'All members',
     td: 'Tournament Development',
-    le: 'Leadership Emeritus'
-    //cd: "Curriculum Development",
-    //ce: "Community Engagement",
-    //vp: "Video Production",
+    pw: 'Problem Writing',
+    t: 'Technology',
+    le: 'Leadership Emeritus',
   }
-
-  let windowWidth
-
-
-  const priorityMap = {
-    'DIRECTOR': 1,
-    'LEADERSHIP': 2,
-    'LEADERSHIP_EMERITUS': 3,
-    'MEMBERS': 5
+  const priorities = {
+    DIRECTOR: 1,
+    LEADERSHIP: 2,
+    LEADERSHIP_EMERITUS: 3,
+    MEMBERS: 5,
   }
+  let role = 'org'
+  let profile, selected
 
-  const getNumericPriority = (priority) => {
-    if (priority === undefined || priority === null) {
-      return null
-    }
-    if (typeof priority === 'string') {
-      return priorityMap[priority] || priority
-    }
-    return priority
+  function priority(person, tab) {
+    const status =
+      person.positions[tab] ??
+      (tab === 'org'
+        ? person.positions.le
+        : tab === 'le' && person.positions.org === 'LEADERSHIP_EMERITUS'
+        ? 'LEADERSHIP_EMERITUS'
+        : undefined)
+    return priorities[status]
+  }
+  function departments(person) {
+    return Object.keys(roles)
+      .filter((key) => key !== 'org' && person.positions[key])
+      .map((key) => roles[key])
+      .join(' · ')
+  }
+  function show(person) {
+    selected = person
+    profile.showModal()
   }
 </script>
 
-<svelte:head>
-  <title>Our Team</title>
-</svelte:head>
-
-<svelte:window bind:innerWidth={windowWidth} />
-
-<section>
-  <br /><br />
-  <Heading text="The SMT Team" size={4} textColor="var(--heading-color)" />
-  <br />
-
-  <Tabs
-    {items}
-    let:item={tab}
-    style="margin-left: 2vw; margin-right: 2vw; border-radius: 20px"
-  >
-    <div class="tab">
-      <div style="background-color: {tab.hex};">
-        <br />
-        <Heading
-          text={tab.label}
-          size={3}
-          textColor={LightenDarkenColor(tab.hex, -120)}
-        />
-        <br />
-        <FlexBox wrap={true}>
-          {#each [...new Set(Members.map((member) => {
-            if (member.positions?.[tab.role]) {
-              return getNumericPriority(member.positions[tab.role])
-            }
-            return null
-          }).filter(p => p !== null))].sort() as priority}
-            <Heading
-              text={Titles.filter(function (title) {
-                return title.priority == priority
-              })[0][tab.role]}
-              size={2.5}
-              textColor={LightenDarkenColor(tab.hex, -120)}
-            />
-            <div class="break" />
-            {#each Members.filter(function (member) {
-              return member.positions?.[tab.role] && getNumericPriority(member.positions[tab.role]) == priority
-            }) as Member}
-              <Person
-                width="21em"
-                {Member}
-                {tab}
-                themecolor={LightenDarkenColor(tab.hex, -120)}
+<svelte:head><title>Our team · SMT</title></svelte:head>
+<div class="wrap page">
+  <Intro
+    title="The SMT team"
+    intro="Meet the Stanford students who write the problems, build the technology and bring our tournaments together."
+  />
+  <div class="filters" aria-label="Filter team members" role="group">
+    {#each Object.entries(roles) as [key, label]}
+      <button
+        class="button"
+        class:outline={key !== role}
+        aria-pressed={key === role}
+        on:click={() => (role = key)}>{label}</button
+      >
+    {/each}
+  </div>
+  {#each titles as group}
+    {@const people = members.filter(
+      (person) => priority(person, role) === group.priority
+    )}
+    {#if people.length}
+      <section>
+        <h2>{group[role]}</h2>
+        <div class="people">
+          {#each people as person}
+            <button
+              class="person sheet"
+              aria-haspopup="dialog"
+              on:click={() => show(person)}
+            >
+              <img
+                loading="lazy"
+                src={'/' + person.pic1path}
+                alt=""
+                width="180"
+                height="180"
               />
-            {/each}
-            <div class="break" />
+              <span class="display">{person.displayname}</span>
+              <small>{departments(person)}</small>
+            </button>
           {/each}
-        </FlexBox>
-      </div>
-    </div>
-  </Tabs>
-
-  <!--I feel like the following commented code should be removed. It seems like it references a prior version of displaying members and their info that
-  no longer seems referenced. 
-  11/23/2025 Damian M-->
-
-
-</section>
+        </div>
+      </section>
+    {/if}
+  {/each}
+</div>
+<dialog class="dialog" bind:this={profile} aria-labelledby="person-name">
+  <button
+    class="dismiss"
+    aria-label="Close profile"
+    on:click={() => profile.close()}>×</button
+  >
+  {#if selected}
+    <img
+      src={'/' + (selected.pic2path || selected.pic1path)}
+      alt={selected.displayname}
+      width="200"
+      height="200"
+    />
+    <h2 id="person-name">{selected.displayname}</h2>
+    <strong>{departments(selected)}</strong>
+    {#if selected.bio}<p>{selected.bio}</p>{/if}
+  {/if}
+</dialog>
 
 <style>
-  .tab {
-    border-radius: 200px;
+  .filters {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
   }
-  .break {
-    flex-basis: 100%;
-    height: 20px;
+  .button {
+    font-size: 16px;
+    padding: 12px 18px;
   }
-  .enter {
-    flex-basis: 100%;
-    height: 0px;
+  section {
+    margin-top: 50px;
+  }
+  h2 {
+    font-size: clamp(30px, 3.2vw, 44px);
+  }
+  .people {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+    gap: 26px 20px;
+    margin-top: 24px;
+  }
+  .person {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 12px;
+    transition: transform 0.2s;
+  }
+  .person:hover,
+  .person:focus-visible {
+    background: var(--tint);
+    transform: rotate(-1.5deg) translateY(-4px);
+  }
+  img {
+    object-fit: cover;
+    border-radius: 50%;
+    aspect-ratio: 1;
+    border: var(--edge);
+    background: var(--tint);
+  }
+  .person img {
+    width: 64%;
+  }
+  .display {
+    font-size: 25px;
+    margin: 18px 0 8px;
+  }
+  small {
+    font-size: 14px;
+    line-height: 1.35;
+    color: var(--copy);
+  }
+  .dialog {
+    text-align: center;
+  }
+  .dialog img {
+    width: 160px;
+    margin: 0 auto 20px;
+  }
+  .dialog h2 {
+    margin-bottom: 12px;
+  }
+  .dialog p {
+    text-align: left;
+    margin-top: 18px;
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 600px) {
+    .people {
+      grid-template-columns: 1fr 1fr;
+      gap: 17px 12px;
+    }
+    .button {
+      font-size: 14px;
+      padding: 10px 13px;
+    }
+    .filters {
+      gap: 7px;
+    }
+    .person {
+      padding: 15px 8px;
+    }
+    .person img {
+      width: 78%;
+    }
+    .display {
+      font-size: 20px;
+      overflow-wrap: anywhere;
+      max-width: 100%;
+    }
+    small {
+      font-size: 13px;
+    }
   }
 </style>

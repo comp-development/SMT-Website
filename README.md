@@ -22,3 +22,11 @@ To contribute, choose an issue from the Taskade to work on and create a new bran
 - [Svelte Tutorial](https://svelte.dev/tutorial/basics)
 - [SvelteKit](https://kit.svelte.dev)
 - [Children with Svelte Components](https://linguinecode.com/post/how-to-pass-children-elements-in-svelte)
+
+## Tournament editions
+
+The homepage uses the active edition in `src/lib/editions.js`. Store each event’s poster and decorative art under its own directory in `static/editions`. Keep the official SMT brand files separate. The header uses the original color logo and the footer uses the white one.
+
+For a new season, add the campus and online guides with their own FAQs, then update the active year, links, palette, artwork, homepage announcements, and registration page. Move finished events into the archive list in `src/lib/archive.js` while preserving their public URLs. Published problems and solutions belong in `static/pdfs`. Run `node --test` to check the archive and `npm run build` to build the site.
+
+The mailing list reads `USESEND_AUTH` on the server and also accepts the existing deployment variable `VITE_USESEND_AUTH`. Without a key the form reports an unavailable service. Use a mock contact service for tests.

@@ -1,18 +1,7 @@
 <script>
-  import Heading from '$lib/components/Heading.svelte'
-  import Link from '$lib/components/Link.svelte'
-  import PageHeader from '$lib/components/PageHeader.svelte'
-  import FlexBox from '$lib/components/FlexBox.svelte'
-  import Table from '$lib/components/Table.svelte'
+  import EventGuide from '$lib/components/EventGuide.svelte'
   import FormattedTable from '$lib/components/FormattedTable.svelte'
-  import PanelBox from '$lib/components/PanelBox.svelte'
-  import Timeline from '$lib/components/timeline/Timeline.svelte'
-  import TimelineElement from '$lib/components/timeline/TimelineElement.svelte'
-  import HeaderButton from '$lib/components/HeaderButton.svelte'
-  import QA from '$lib/components/FAQitem.svelte'
   import Questions from '$lib/FAQ-smt-2024-online.json'
-
-  let windowWidth
 
   const registrationData = [
     ['Step', 'Team Coaches', 'Team Students', 'Individuals'],
@@ -47,7 +36,6 @@
       "You're registered! More steps to follow via email closer to contest day.",
     ],
   ]
-  const registrationStyles = ['width: auto;', 'width: auto;', 'width: auto;']
 
   const scheduleData = [
     ['Event', 'Time (PDT)', 'Students', 'Students', 'Students'],
@@ -157,13 +145,6 @@
       'Awards',
     ],
   ]
-  const scheduleStyles = [
-    'width: auto;',
-    'width: 1px; white-space: nowrap;',
-    'width: auto;',
-    'width: auto;',
-    'width: auto;',
-  ]
 
   const testData = [
     ['', '', 'Summary', '# of Questions', 'Duration', '% of Team Score'],
@@ -209,146 +190,125 @@
     ],
   ]
 
-  const testStyles = [
-    'font-weight: bold; font-size: 120%; color: var(--bold-color); width: 1px',
-    'font-weight:bold; color: var(--bold-color); width: 1px',
-    'width: auto',
-    'width: 1 px',
-    'width: 1 px',
-    'width: 1 px',
-  ]
-
   const formLink = 'https://smt2024online.eventbrite.com/'
+  const sections = [
+    ['overview', 'Overview'],
+    ['registration-information', 'Registration Information'],
+    ['registration-timeline', 'Registration Timeline'],
+    ['contest-schedule', 'Contest Schedule'],
+    ['test-information', 'Test Information'],
+  ]
 </script>
 
-<svelte:head>
-  <title>SMT 2024 Online</title>
-</svelte:head>
+<EventGuide
+  title="Stanford Math Tournament 2024 Online"
+  year={2024}
+  online
+  {sections}
+  questions={Questions}
+>
+  <section id="overview">
+    <h2>Overview</h2>
+    <dl>
+      <div>
+        <dt>Date</dt>
+        <dd>April 14, 2024</dd>
+      </div>
+      <div>
+        <dt>Location</dt>
+        <dd>Online</dd>
+      </div>
+      <div>
+        <dt>Who</dt>
+        <dd>High School & below students from anywhere in the world.</dd>
+      </div>
+      <div>
+        <dt>Team size</dt>
+        <dd>6-8</dd>
+      </div>
+      <div>
+        <dt>Cost</dt>
+        <dd>$15-$25 per student (see timeline below)</dd>
+      </div>
+    </dl>
+    <a class="text-link" target="_blank" rel="noreferrer" href={formLink}
+      >2024 registration form (archived)</a
+    >
+  </section>
 
-<svelte:window bind:innerWidth={windowWidth} />
-
-<br /><br />
-<Heading
-  text="Stanford Math Tournament 2024 Online"
-  size={4}
-  textColor="var(--heading-color)"
-/>
-<Heading text="Overview" size={2.5} />
-<div class="section-wrapper">
-  <PanelBox>
-    <div style="padding: 10px;">
-      <p>
-        <strong>DATE:</strong> April 14, 2024 <br />
-        <strong>LOCATION:</strong> Online <br />
-        <strong>WHO:</strong> High School & below students from anywhere in the
-        world. <br />
-        <strong>TEAM SIZE:</strong> 6-8 <br />
-        <strong>COST:</strong> $15-$25 per student (see timeline below)
-        <br /> <br />
-      </p>
-      <HeaderButton
-        text="Register for SMT Online"
-        href={formLink}
-        newTab="true"
-        isSmall
-        centered
-      />
-    </div>
-  </PanelBox>
-</div>
-<br />
-
-<Heading text="Registration Information" size={2.5} />
-<div class="section-wrapper">
-  <PanelBox>
-    <div class="button-wrapper">
-      <HeaderButton
-        text="Eventbrite"
-        href="https://smt2024online.eventbrite.com/"
-        newTab="true"
-        isSmall
-        centered
-      />
-      <HeaderButton
-        text="ContestDojo"
-        href={'https://contestdojo.com'}
-        newTab="true"
-        isSmall
-        centered
-      />
-    </div>
-    <FormattedTable data={registrationData} colStyles={registrationStyles} />
-    <p style="text-align: center">
+  <section id="registration-information">
+    <h2>Registration Information</h2>
+    <a
+      class="text-link"
+      target="_blank"
+      rel="noreferrer"
+      href="https://smt2024online.eventbrite.com/">Eventbrite</a
+    >
+    <a
+      class="text-link"
+      target="_blank"
+      rel="noreferrer"
+      href={'https://contestdojo.com'}>ContestDojo</a
+    >
+    <FormattedTable data={registrationData} label="Registration Information" />
+    <p>
       Questions or issues? Reach out to <a
         href="mailto:info@StanfordMathTournament.org"
         >info@StanfordMathTournament.org</a
       >
     </p>
-  </PanelBox>
-</div>
-<br />
+  </section>
 
-<Heading text="Registration Timeline" size={2.5} />
+  <section id="registration-timeline">
+    <h2>Registration Timeline</h2>
+    <ol class="timeline">
+      <li>
+        <strong>February 5, 2024:</strong> Registration Opens
+        <a href={formLink} target="_blank">here</a>
+      </li>
+      <li>
+        <strong>March 17, 2024 at 11:59 PM PT:</strong> Early Bird ($15/student)
+        registration deadline.
+      </li>
+      <li>
+        <strong>March 31, 2024 at 11:59 PM PT:</strong> Regular ($20/student) registration
+        deadline.
+      </li>
+      <li>
+        <strong>April 7, 2024 at 11:59 PM PT:</strong> Late ($25/student) registration
+        deadline.
+      </li>
+      <li>
+        <strong>April 10, 2024 at 11:59 PM PT:</strong> Very Late ($30/student) registration
+        deadline and deadline for adding students to teams and filling out waivers.
+        ContestDojo teams are frozen.
+      </li>
+      <li>
+        <strong>April 14, 2024:</strong> SMT Online
+      </li>
+      <li>
+        <strong>April 21, 2024:</strong> SMT Online Awards
+      </li>
+    </ol>
+  </section>
 
-<Timeline width="60%">
-  <TimelineElement>
-    <strong>February 5, 2024:</strong> Registration Opens
-    <a href={formLink} target="_blank">here</a>
-    <!-- <br /> -->
-    <!-- <Link
-             url="https://docs.google.com/forms/d/e/1FAIpQLScyywaWqPFLnGATcamhA_XGwfREfsu6qMkB5fx2LLUk9GRKOA/viewform?usp=share_link"
-             text="Link to registration form"
-             /> -->
-  </TimelineElement>
-  <TimelineElement>
-    <strong>March 17, 2024 at 11:59 PM PT:</strong> Early Bird ($15/student) registration
-    deadline.
-  </TimelineElement>
-  <TimelineElement>
-    <strong>March 31, 2024 at 11:59 PM PT:</strong> Regular ($20/student) registration
-    deadline.
-  </TimelineElement>
-  <TimelineElement>
-    <strong>April 7, 2024 at 11:59 PM PT:</strong> Late ($25/student) registration
-    deadline.
-  </TimelineElement>
-  <TimelineElement>
-    <strong>April 10, 2024 at 11:59 PM PT:</strong> Very Late ($30/student) registration
-    deadline and deadline for adding students to teams and filling out waivers. ContestDojo
-    teams are frozen.
-  </TimelineElement>
-  <TimelineElement>
-    <strong>April 14, 2024:</strong> SMT Online
-  </TimelineElement>
-  <TimelineElement>
-    <strong>April 21, 2024:</strong> SMT Online Awards
-  </TimelineElement>
-</Timeline>
-
-<Heading text="Contest Schedule" size={2.5} style="margin-top: 5rem" />
-<div class="schedule-wrapper section-wrapper">
-  <FlexBox>
-    <PanelBox>
-      <FormattedTable data={scheduleData} colStyles={scheduleStyles} />
-      <p style="margin-top: 2px; margin-bottom: 0px;">
-        <i>
-          *Schedule and activities subject to change. Note that there is
-          built-in buffer time to explain instructions and assist with technical
-          difficulties.
-        </i>
-      </p>
-    </PanelBox>
-  </FlexBox>
-</div>
-<br />
-
-<Heading text="Test Information" size={2.5} />
-
-<div class="section-wrapper">
-  <PanelBox>
-    <FormattedTable data={testData} colStyles={testStyles} />
+  <section id="contest-schedule">
+    <h2>Contest Schedule</h2>
+    <FormattedTable data={scheduleData} label="Contest Schedule" />
     <p>
-      The <strong>Power Round</strong> is a 80-minute exam focused on proof-writing.
+      <i>
+        *Schedule and activities subject to change. Note that there is built-in
+        buffer time to explain instructions and assist with technical
+        difficulties.
+      </i>
+    </p>
+  </section>
+
+  <section id="test-information">
+    <h2>Test Information</h2>
+    <FormattedTable data={testData} label="Test Information" />
+    <p>
+      The <strong>Power Round</strong> is an 80-minute exam focused on proof-writing.
       The content of the test focuses on a single subject matter that is usually
       significantly different from traditional competitive math problems.
     </p>
@@ -362,7 +322,6 @@
       have less specialized mathematical background.
       <br /><i>The General Test is worth 60% of the Subject Tests</i>.
     </p>
-
     <p>
       The <strong>Subject Tests</strong> are two 50-minute individual exams
       consisting of 10 short answer questions. The subjects offered are
@@ -377,46 +336,5 @@
       round in order to gain access to the next. Subsequent rounds are both harder
       and worth more points than previous rounds.
     </p>
-  </PanelBox>
-</div>
-<!--
-<Heading text="COVID-19 Policy" size={2.5} />
-<div class="section-wrapper">
-    <PanelBox>
-        <div style="padding: 10px;">
-            <p>Proof of Vaccination and Proof of Negative COVID test within 24 hours of the start of the program are required. Students looking to request exemption from this protocol would have to email <a href="mailto:protectminors@stanford.edu">protectminors@stanford.edu</a>.</p>
-        </div>
-    </PanelBox>
-</div>
--->
-<Heading text="FAQ" size={2.5} />
-<section>
-  <FlexBox wrap={true}>
-    {#each Questions as QAitem}
-      <QA question={QAitem.question} answer={QAitem.answer} />
-    {/each}
-  </FlexBox>
-</section>
-
-<style>
-  /* Add your styling here */
-  .button-wrapper {
-    display: flex;
-    padding: 10px;
-  }
-
-  .button-wrapper > * {
-    margin-right: 10px; /* Adjust as needed for spacing */
-  }
-
-  @media (max-width: 768px) {
-    .button-wrapper {
-      flex-direction: column;
-    }
-
-    .button-wrapper > * {
-      margin-right: 0;
-      margin-bottom: 10px;
-    }
-  }
-</style>
+  </section>
+</EventGuide>

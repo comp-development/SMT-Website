@@ -1,112 +1,164 @@
 <script>
-  import Header from '$lib/header/Header.svelte'
-  import SocialsLink from '$lib/components/SocialsLink.svelte'
   import '../app.css'
-  import { page } from '$app/stores'
+  import Header from '$lib/header/Header.svelte'
   import Newsletter from '$lib/components/Newsletter.svelte'
-  import { user } from '$lib/store'
-  import { onMount } from 'svelte'
-  import Fa from 'svelte-fa'
-  import {
-    faBook,
-    faCamera,
-    faEnvelope,
-    faNewspaper,
-  } from '@fortawesome/free-solid-svg-icons'
-  import { faFacebook, faInstagram } from '@fortawesome/free-brands-svg-icons'
-
-  let show = false
-
-  onMount(() => {
-    user.subscribe((u) => (show = u))
-  })
+  import { current, mini } from '$lib/editions'
+  let newsletter
+  function subscribe() {
+    newsletter.open()
+  }
 </script>
 
-<div class="all-container">
-  <Header />
-  <main>
-    <slot />
-    <Newsletter {show} />
-  </main>
-  <br /><br />
+<div
+  class="site"
+  style:--ink={current.ink}
+  style:--paper={current.paper}
+  style:--highlight={current.highlight}
+  style:--accent={current.accent}
+  style:--tint={current.tint}
+>
+  <a class="skip button" href="#main">Skip to content</a>
+  <Header {subscribe} />
+  <main id="main"><slot /></main>
   <footer>
-    <div class="socials">
-      <button
-        class="sign-up"
-        on:click={() => {
-          show = !show
-        }}
+    <div class="wrap">
+      <div class="identity">
+        <a href="/"
+          ><img
+            src="/SMT White.png"
+            width="62"
+            height="62"
+            alt="SMT logo"
+          />Stanford Math<br />Tournament</a
+        >
+        <button class="button" on:click={subscribe}>Get updates</button>
+      </div>
+      <div>
+        <h2>Tournaments</h2>
+        <a href={current.campus}>SMT at Stanford</a><a href={current.online}
+          >SMT Online</a
+        ><a href={mini.url}>Mini Math Meet</a><a
+          href="/past-tests/problems#events">Tournament archive</a
+        >
+      </div>
+      <div>
+        <h2>Resources</h2>
+        <a href="/past-tests/problems">Past problems</a><a
+          href="/past-tests/results">Results</a
+        ><a href="/rules">Rules</a><a href="/puzzlehunt">Puzzlehunt</a>
+      </div>
+      <div>
+        <h2>Community</h2>
+        <a href="/our-team">Our team</a><a href="/partners">Partners</a><a
+          href="/photos"
+          data-sveltekit-reload>Photos</a
+        ><a href="https://www.instagram.com/StanfordMathTournament/"
+          >Instagram</a
+        ><a href="https://www.facebook.com/StanfordMathTournament">Facebook</a>
+      </div>
+    </div>
+    <div class="wrap contact">
+      <a href="mailto:info@StanfordMathTournament.org"
+        >info@StanfordMathTournament.org</a
       >
-        <Fa icon={faNewspaper} />
-        Signup
-      </button>
-      <div class="divider" />
-      <SocialsLink
-        url="mailto:info@StanfordMathTournament.org"
-        type="solid"
-        icon={faEnvelope}
-      />
-      <SocialsLink
-        url="https://www.facebook.com/StanfordMathTournament"
-        type="brands"
-        icon={faFacebook}
-      />
-      <SocialsLink
-        url="https://www.instagram.com/StanfordMathTournament/"
-        type="brands"
-        icon={faInstagram}
-      />
     </div>
   </footer>
+  <Newsletter bind:this={newsletter} />
 </div>
 
 <style>
-  .socials {
-    color: white;
+  .skip {
+    position: absolute;
+    z-index: 10;
+    top: -120px;
+    left: 15px;
   }
-  .divider {
-    width: 2px;
-    background-color: white;
-    height: 50px;
-    margin-left: 10px;
+  .skip:focus {
+    top: 10px;
   }
-  main {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    margin: 0 auto;
-    box-sizing: border-box;
-  }
-
-  .all-container {
-    position: relative;
-    min-height: 100vh;
-    box-sizing: border-box;
-  }
-
   footer {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    bottom: 0;
-    width: 100%;
-    text-align: center;
-    position: sticky;
-    z-index: 2;
-    min-height: 52px;
-    background-color: var(--background-dark);
+    background: var(--ink);
+    color: var(--paper);
+    padding: 54px 0 28px;
+    font-size: 16px;
   }
-
-  .socials {
+  footer .wrap {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr 0.9fr 0.8fr;
+    gap: 32px;
+  }
+  footer h2 {
+    font-size: 22px;
+    color: var(--tint);
+    margin-bottom: 16px;
+  }
+  footer a {
+    display: block;
+    width: fit-content;
+    text-decoration: none;
+    margin: 6px 0;
+  }
+  footer a:hover {
+    text-decoration: underline;
+  }
+  .identity a {
     display: flex;
-    flex-direction: row;
     align-items: center;
-    justify-content: center;
-    font-size: 1em;
-    padding-top: 10px;
-    padding-bottom: 8px;
-    color: lightgray;
+    gap: 12px;
+    font: 800 26px/1 var(--serif);
+    letter-spacing: -0.04em;
+  }
+  .identity button {
+    background: var(--paper);
+    color: var(--ink);
+    margin-top: 15px;
+    font-size: 16px;
+  }
+  footer .contact {
+    display: block;
+    border-top: 1px solid #fff5;
+    padding-top: 16px;
+    margin-top: 32px;
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 900px) {
+    footer .wrap {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+    .identity {
+      grid-column: 1/-1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .identity button {
+      margin: 0;
+    }
+  }
+  @media (max-width: 600px) {
+    footer .wrap {
+      grid-template-columns: 1fr 1fr;
+      gap: 26px 14px;
+    }
+    footer {
+      font-size: 14px;
+      padding-top: 32px;
+    }
+    .identity a {
+      font-size: 22px;
+    }
+    .identity img {
+      width: 44px;
+    }
+    .identity button {
+      font-size: 14px;
+      padding: 11px 16px;
+    }
+    footer h2 {
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
   }
 </style>

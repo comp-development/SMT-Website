@@ -1,18 +1,7 @@
 <script>
-  import Heading from '$lib/components/Heading.svelte'
-  import Link from '$lib/components/Link.svelte'
-  import PageHeader from '$lib/components/PageHeader.svelte'
-  import FlexBox from '$lib/components/FlexBox.svelte'
-  import Table from '$lib/components/Table.svelte'
+  import EventGuide from '$lib/components/EventGuide.svelte'
   import FormattedTable from '$lib/components/FormattedTable.svelte'
-  import PanelBox from '$lib/components/PanelBox.svelte'
-  import Timeline from '$lib/components/timeline/Timeline.svelte'
-  import TimelineElement from '$lib/components/timeline/TimelineElement.svelte'
-  import HeaderButton from '$lib/components/HeaderButton.svelte'
-  import QA from '$lib/components/FAQitem.svelte'
   import Questions from '$lib/FAQ-sm3-2026.json'
-
-  let windowWidth
 
   const scheduleData = [
     ['Event', 'Time', 'Students', 'Students', 'Students', 'Parents/Coaches'],
@@ -39,7 +28,7 @@
       'Bingo Round',
       'Bingo Round',
       'Tours / Unstructured Time',
-    ], 
+    ],
     [
       "<font style='font-size: 150%'>Saturday Tournament</font><br>11/7<br><i style='font-size: 80%'>Tournament Day</i>",
       '11:30 AM',
@@ -48,7 +37,7 @@
       'Hidden Gems',
       'Scoreboard Viewing / Unstructured Time',
     ],
-  
+
     [
       "<font style='font-size: 150%'>Saturday Tournament</font><br>11/7<br><i style='font-size: 80%'>Tournament Day</i>",
       '12:30 PM',
@@ -74,232 +63,181 @@
       'Awards',
     ],
   ]
-  const scheduleStyles = [
-    'width: auto;',
-    'width: 1px; white-space: nowrap;',
-    'width: auto;',
-    'width: auto;',
-    'width: auto;',
+  const sections = [
+    ['overview', 'Overview'],
+    ['signup-information', 'Signup Information'],
+    ['registration-timeline', 'Registration Timeline'],
+    ['sm3-schedule', 'SM3 Schedule'],
+    ['event-information', 'Event Information'],
   ]
-
-  const testStyles = [
-    'font-weight: bold; font-size: 120%; color: var(--bold-color); width: 1px',
-    'font-weight:bold; color: var(--bold-color); width: 1px',
-    'width: auto',
-    'width: 1 px',
-    'width: 1 px',
-    'width: 1 px',
-  ]
-
-  const formLink = 'https://link.StanfordMathTournament.org/apply'
 </script>
 
-<svelte:head>
-  <title>SM3 2026</title>
-</svelte:head>
-
-<svelte:window bind:innerWidth={windowWidth} />
-
-<br /><br />
-<Heading
-  text="Stanford Mini Math Meet (SM3) 2026"
-  size={4}
-  textColor="var(--heading-color)"
-/>
-<div class="image-container">
-      <img src="/SM3OFFICIALLOGO_vectorized.svg" alt="SM3 Logo" width="480" height="480" class="filter-red">
-</div>
-<Heading text="Overview" size={2.5} />
-<div class="section-wrapper">
-  <PanelBox>
-    <div style="padding: 10px;">
-      <p>
-        <strong>OBJECTIVE:</strong> Provide an engaging math event for younger students who have <b>minimal competitive math experience </b> <br />
-        <strong>DATE:</strong> November 7th, 2026 <br />
-        <strong>LOCATION:</strong> Stanford University <br />
-        <strong>WHO:</strong> Middle School students residing within the United
-        States <br />
-        <strong>TEAM SIZE:</strong> 4 <br />
-        <strong>COST:</strong> $40 per team* (Financial aid available upon
-        request!) <br />
-        
-
-        <br />
-       <br />
-        <br />
-        *Humanitix charges around $2.00 per student in service fees.
-        <br />
-      </p>
-      <HeaderButton
-        text="Questions? Email us!"
-        href={"mailto:info@stanfordmathtournament.org"}
-        newTab="true"
-        isSmall
-        centered
-      />
-    </div>
-  </PanelBox>
-</div>
-
-<Heading text="Signup Information" size={2.5} />
-<div class="section-wrapper">
-  <PanelBox>
-    <div style="padding: 10px;">
-      <p>
-        SM3 will have <b>300 students</b> (~70 teams) competing in-person at Stanford.
-       
-      </p>
-      <h4>Closed Registration</h4>
-      <p>
-    
-        <!-- The <b>closed registration</b> phase has concluded. Schools currently in contact with our organizing team can continue to sign up. 
-        Questions should continue to be sent to <a href="mailto:info@stanfordmathtournament.org">info@stanfordmathtournament.org</a>. -->
-        Signups are limited to Bay Area midde schools
-        from areas that are <b>low income </b>or <b>historically underrepresented in mathematics</b>. If you believe your school should register in this 
-        phase, please reach out to us at <a href="mailto:info@stanfordmathtournament.org">info@stanfordmathtournament.org</a>.
-      </p>
-      <h4>Open Registration</h4>
-      <p>
-        Open registration begins on 
-        <b>Monday, September 28th</b> at 10 am Pacific. At this time, a registration form will be sent out to the SMT mailing list and posted on this webpage. 
-        It will be first-come, first-serve. There will also be a waitlist. On Tuesday, October 20th, teams will be informed of their registration status 
-        and sent further payment instructions if necessary.
-      </p>
-      <!-- <p>
-      <i>SM3's purpose is to provide a math event for schools that are low income or historically underrepresented in mathematics. The environment may be less competitive than other middle school math events.</i>
-      </p> -->
-      <p>
-        <i
-          >This selection process is only for SM3 2026, not for SMT 2027 or SMT 2027 Online. 
-          These selection criteria are not final; they may change as we
-          work to promote diversity. Decisions
-          made by SMT are final and non-negotiable.</i
-        >
-      </p>
-      <p style="font-size: 0.8em;"><i>Last updated on 8/29/2026</i></p>
-    </div>
-    <HeaderButton
-        text="Open Registration Form"
-        href={"https://forms.gle/qgzo3i2H9trWgrxHA"}
-        newTab="true"
-        isSmall
-        centered
-      />
-  </PanelBox>
-</div>
-<br />
-<!--info@StanfordMathTournament.orginfo@StanfordMathTournament.org
-<Heading text="Registration Information" size={2.5} />
-<div class="section-wrapper" >
-    <PanelBox >
-        <FormattedTable
-            data={registrationData}
-            colStyles={registrationStyles}
-        />
-        <p style="text-align: center">Questions or issues? Reach out to <a href='mailto:info@stanfordmathtournament.org'>info@stanfordmathtournament.org</a></p>
-    </PanelBox>
-</div>
-<br />
--->
-<Heading text="Registration Timeline" size={2.5} /> 
-
-<Timeline width="60%">
-  <TimelineElement>
-    <strong>August 10th, 2026:</strong> Closed Registration Begins
-     <br />
-    <!-- <Link
-             url="https://docs.google.com/forms/d/e/1FAIpQLScyywaWqPFLnGATcamhA_XGwfREfsu6qMkB5fx2LLUk9GRKOA/viewform?usp=share_link"
-             text="Link to registration form"
-             /> -->
-  </TimelineElement>
-  <TimelineElement>
-    <strong>September 28th, 2026:</strong> 10am PST: Open Registration Begins
-  </TimelineElement>
-  <TimelineElement>
-    <strong>October 20th, 2026:</strong> Notification of Open Registration Status
-  </TimelineElement>
-  <TimelineElement>
-    <strong>October 30th, 2026:</strong> Deadline for teams to finish registration & confirm
-    their spots
-  </TimelineElement>
-  <TimelineElement>
-    <strong>November 7th, 2026:</strong> SM3 tournament day
-  </TimelineElement>
-</Timeline>
-
-<Heading text="SM3 Schedule" size={2.5} style="margin-top: 5rem" />
-<div class="schedule-wrapper section-wrapper">
-  <FlexBox>
-    <PanelBox>
-      <FormattedTable data={scheduleData} colStyles={scheduleStyles} />
-      <p style="margin-top: 2px; margin-bottom: 0px;">
-        <i>
-          *Schedule and activities subject to change. Note that there is
-          built-in buffer time to explain instructions and assist with technical
-          difficulties.
-        </i>
-      </p>
-    </PanelBox>
-  </FlexBox>
-</div>
-<br />
-
-<Heading text="Event Information" size={2.5} />
-
-<div class="section-wrapper">
-  <PanelBox>
-    <!-- <FormattedTable data={testData} colStyles={testStyles} /> -->
-     In the morning, all students will participate in the same two rounds: <strong>Hidden Gems</strong> and <strong>Bingo</strong>. 
-    <p><strong>Hidden Gems</strong>: Students play a strategic problem-solving game in which teams aim to maximize their total score by solving problems and making strategic decisions. Each question's numerical answer determines its point value. Success requires not only problem-solving ability but also strategic judgment. </p>
-    <p><strong>Bingo</strong>: Students compete to complete bingos and blackouts in a 7x7 bingo board, and will get points for each bingo and problem they complete. The team with the most amount of points at the end of 60 minutes wins.</p>
-     <!-- 
+<EventGuide
+  title="Stanford Mini Math Meet (SM3) 2026"
+  year={2026}
+  middle
+  {sections}
+  questions={Questions}
+>
+  <section id="overview">
+    <h2>Overview</h2>
+    <dl>
+      <div>
+        <dt>Objective</dt>
+        <dd>
+          Provide an engaging math event for younger students who have <b
+            >minimal competitive math experience
+          </b>
+        </dd>
+      </div>
+      <div>
+        <dt>Date</dt>
+        <dd>November 7th, 2026</dd>
+      </div>
+      <div>
+        <dt>Location</dt>
+        <dd>Stanford University</dd>
+      </div>
+      <div>
+        <dt>Who</dt>
+        <dd>Middle School students residing within the United States</dd>
+      </div>
+      <div>
+        <dt>Team size</dt>
+        <dd>4</dd>
+      </div>
+      <div>
+        <dt>Cost</dt>
+        <dd>$40 per team* (Financial aid available upon request!)</dd>
+      </div>
+    </dl>
     <p>
-      The <strong>Treelay Round</strong> is a fast paced 40 minute round consisting of a total of 40 questions where students 
-      race through the problems utilizing various power ups sprinkled throughout. Teams start out with five questions 
-      and for each correct answer they hand in, they get another question. Teams get three attempts for each question. 
-      Once the 3 attempts are used up, the team will automatically receive another problem and cannot resubmit again. 
-      They will also receive randomized power ups that will be explained during the competition to use. 
-      Each correct answer defaults to 1 point, and  power ups may have the ability to change this.
+      *Humanitix charges around $2.00 per student in service fees.
+      <br />
     </p>
+    <a
+      class="text-link"
+      target="_blank"
+      rel="noreferrer"
+      href={'mailto:info@stanfordmathtournament.org'}>Questions? Email us!</a
+    ><img
+      class="official"
+      src="/SM3OFFICIALLOGO_vectorized.svg"
+      alt="SM3 logo"
+    />
+  </section>
 
-    !-->
+  <section id="signup-information">
+    <h2>Signup Information</h2>
     <p>
-      <strong>Additional Activities!</strong> <br>
-      After lunch, students will paticipate soon-to-be-announced activities or SM3 Puzzlehunt. 
-    </p> 
-    <p>
-      <strong>Puzzlehunt</strong> will be a series of puzzles related to SM3's theme. Teams will race outdoors to solve a variety of
-      unique puzzles across Stanford's campus. If you've never done a puzzle hunt before, check out <a href="https://yukihunt.club">yukihunt.club </a>
-      for a beginner-friendly introduction! SMT's guide to common puzzlehunting ciphers is attached 
-      <a href="https://docs.google.com/document/d/1DAc4izjhWIMqdf5GQ4g5XsinhTxAu5eCiwXJ1dq33Ww/edit?usp=sharing">here</a>.
+      SM3 will have <b>300 students</b> (~70 teams) competing in-person at Stanford.
     </p>
-  </PanelBox>
-</div>
+    <h3>Closed Registration</h3>
+    <p>
+      Signups are limited to Bay Area middle schools from areas that are <b
+        >low income
+      </b>or <b>historically underrepresented in mathematics</b>. If you believe
+      your school should register in this phase, please reach out to us at
+      <a href="mailto:info@stanfordmathtournament.org"
+        >info@stanfordmathtournament.org</a
+      >.
+    </p>
+    <h3>Open Registration</h3>
+    <p>
+      Open registration begins on
+      <b>Monday, September 28th</b> at 10 am Pacific. At this time, a registration
+      form will be sent out to the SMT mailing list and posted on this webpage. It
+      will be first-come, first-served. There will also be a waitlist. On Tuesday,
+      October 20th, teams will be informed of their registration status and sent
+      further payment instructions if necessary.
+    </p>
+    <p>
+      <i
+        >This selection process is only for SM3 2026, not for SMT 2027 or SMT
+        2027 Online. These selection criteria are not final; they may change as
+        we work to promote diversity. Decisions made by SMT are final and
+        non-negotiable.</i
+      >
+    </p>
+    <p><i>Last updated on 8/29/2026</i></p>
+    <a
+      class="text-link"
+      target="_blank"
+      rel="noreferrer"
+      href={'https://forms.gle/qgzo3i2H9trWgrxHA'}
+      >2026 registration form (archived)</a
+    >
+  </section>
 
-<Heading text="FAQ" size={2.5} />
-<section>
-  <FlexBox wrap={true}>
-    {#each Questions as QAitem}
-      <QA question={QAitem.question} answer={QAitem.answer} />
-    {/each}
-  </FlexBox>
-</section>
+  <section id="registration-timeline">
+    <h2>Registration Timeline</h2>
+    <ol class="timeline">
+      <li>
+        <strong>August 10th, 2026:</strong> Closed Registration Begins
+        <br />
+      </li>
+      <li>
+        <strong>September 28th, 2026:</strong> 10am Pacific: Open Registration Begins
+      </li>
+      <li>
+        <strong>October 20th, 2026:</strong> Notification of Open Registration Status
+      </li>
+      <li>
+        <strong>October 30th, 2026:</strong> Deadline for teams to finish registration
+        & confirm their spots
+      </li>
+      <li>
+        <strong>November 7th, 2026:</strong> SM3 tournament day
+      </li>
+    </ol>
+  </section>
 
+  <section id="sm3-schedule">
+    <h2>SM3 Schedule</h2>
+    <FormattedTable data={scheduleData} label="SM3 Schedule" />
+    <p>
+      <i>
+        *Schedule and activities subject to change. Note that there is built-in
+        buffer time to explain instructions and assist with technical
+        difficulties.
+      </i>
+    </p>
+  </section>
 
-<style>
-.image-container {
-  display: flex; 
-  justify-content: center; 
-  align-items: center; 
-}
-
-.image-container img {
-  max-width: 100%; 
-  height: auto;   
-  display: block; 
-}
-.filter-red {
-  filter: invert(12%) sepia(24%) saturate(6838%) hue-rotate(345deg) brightness(94%) contrast(99%);
-  /* This is the --heading-color color, aa1b1b, but I could not be bothered to figure out how to do this a better way than a css filter calculator*/ 
-}
-</style>
+  <section id="event-information">
+    <h2>Event Information</h2>
+    In the morning, all students will participate in the same two rounds:<strong
+      >Hidden Gems</strong
+    >
+    and <strong>Bingo</strong>.
+    <p>
+      <strong>Hidden Gems</strong>: Students play a strategic problem-solving
+      game in which teams aim to maximize their total score by solving problems
+      and making strategic decisions. Each question's numerical answer
+      determines its point value. Success requires not only problem-solving
+      ability but also strategic judgment.
+    </p>
+    <p>
+      <strong>Bingo</strong>: Students compete to complete bingos and blackouts
+      in a 7x7 bingo board, and will get points for each bingo and problem they
+      complete. The team with the most amount of points at the end of 60 minutes
+      wins.
+    </p>
+    <p>
+      <strong>Additional Activities!</strong> <br />
+      After lunch, students will participate in other activities or SM3 Puzzlehunt.
+    </p>
+    <p>
+      <strong>Puzzlehunt</strong> will be a series of puzzles related to SM3's
+      theme. Teams will race outdoors to solve a variety of unique puzzles
+      across Stanford's campus. If you've never done a puzzle hunt before, check
+      out <a href="https://yukihunt.club">yukihunt.club </a>
+      for a beginner-friendly introduction! SMT's guide to common puzzlehunting ciphers
+      is attached
+      <a
+        href="https://docs.google.com/document/d/1DAc4izjhWIMqdf5GQ4g5XsinhTxAu5eCiwXJ1dq33Ww/edit?usp=sharing"
+        >here</a
+      >.
+    </p>
+  </section>
+</EventGuide>

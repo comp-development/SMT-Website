@@ -1,330 +1,119 @@
 <script>
-  import { page } from '$app/stores'
-  import Heading from '$lib/components/Heading.svelte'
-  import Link from '$lib/components/Link.svelte'
-  import PanelBox from '$lib/components/PanelBox.svelte'
-  import Table from '$lib/components/Table.svelte'
-
-  const supportedYears = {
-    "SMT" : [2011, 2012, 2013, 2014, 2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025 ],
-    "ASMT": [2015, 2016 ],
-    "SM3" : [2025]
-  }
-
-  let tournament = $page.params.tournament
-  let year = $page.params.year
-
-  // check valid year
-  let isYearSupported = supportedYears[tournament].includes(parseInt(year))
-
-  function getTableForYear(year, tb) {
-    function getRow(round) {
-      let problems_file = `${round.toLowerCase().replaceAll(" ","")}-problems.pdf`
-      let solutions_file = `${round.toLowerCase().replaceAll(" ","")}-solutions.pdf`
-      let key = tournament + "tests" + year;
-      problems_file = problems_file.substr(0, problems_file.lastIndexOf(".")) + (fileextension_overrides[key]?.[round]?.problems ?? ".pdf");
-      solutions_file = solutions_file.substr(0, solutions_file.lastIndexOf(".")) + (fileextension_overrides[key]?.[round]?.solutions ?? ".pdf");
-
-      return [
-        round,
-        `/pdfs/${tournament.toLowerCase()}${year}/${problems_file}`,
-        `/pdfs/${tournament.toLowerCase()}${year}/${solutions_file}`,
-      ]
-    }
-    function getTBRow(round) {
-      return [
-        round,
-        `/pdfs/${tournament.toLowerCase()}${year}/${round.toLowerCase()}-tiebreaker-problems.pdf`,
-        `/pdfs/${tournament.toLowerCase()}${year}/${round.toLowerCase()}-tiebreaker-solutions.pdf`,
-      ]
-    }
-
-    //Specifically if we want to upload files other than pdf.  Prolly better solutions exist, but \shrug
-    let fileextension_overrides = {
-      SM3tests2025 : {
-        //Eg. in this case I just want to send people to a google drive link with puzzle hunt solutions
-        PuzzleHunt : {
-          problems: ".html",
-          solutions: ".html",
-        },
-        Origami : {
-          problems: ".html",
-          solutions: ".html",
-        }
-      }
-    }
-
-    let rounds = {
-      SMTtests2025: [
-        "Algebra",
-        "Calculus",
-        "Discrete",
-        "General",
-        "Geometry",
-        "Guts",
-        "Integration Bee",
-        "Integration Bee Qualification",
-        "Power",
-        "Team",
-      ],
-      SM3tests2025: [
-        'Treelay',
-        'Origami',
-        'Construction',
-        'PuzzleHunt',
-      ],
-      SMTtests2024: [
-        'Team',
-        'Algebra',
-        'Calculus',
-        'Discrete',
-        'Geometry',
-        'General',
-        'Guts',
-        'Power',
-      ],
-      SMTtb2024: ['Algebra', 'Calculus', 'Discrete', 'Geometry', 'General'],
-      SMTtests2023: [
-        'Team',
-        'Algebra',
-        'Calculus',
-        'Discrete',
-        'Geometry',
-        'General',
-        'Guts',
-        'Power',
-      ],
-      SMTtb2023: ['Algebra', 'Calculus', 'Discrete', 'Geometry', 'General'],
-      SMTtests2022: [
-        'Team',
-        'Algebra',
-        'Calculus',
-        'Discrete',
-        'Geometry',
-        'General',
-        'Guts',
-        'Power',
-      ],
-      SMTtb2022: ['Algebra', 'Calculus', 'Discrete', 'Geometry', 'General'],
-      SMTtests2021: [
-        'Team',
-        'Algebra',
-        'Combo',
-        'NT',
-        'Geometry',
-        'General',
-        'Guts',
-        'Power',
-      ],
-      SMTtb2021: ['Algebra', 'Combo', 'NT', 'Geometry', 'General'],
-      SMTtests2020: [
-        'Team',
-        'Algebra',
-        'Calculus',
-        'Discrete',
-        'Geometry',
-        'General',
-        'Guts',
-        'Power',
-      ],
-      SMTtb2020: ['Algebra', 'Calculus', 'Discrete', 'Geometry', 'General'],
-      SMTtests2019: [
-        'Team',
-        'Algebra',
-        'Calculus',
-        'Discrete',
-        'Geometry',
-        'General',
-        'Power',
-      ],
-      SMTtb2019: ['Algebra', 'Calculus', 'Discrete', 'Geometry', 'General'],
-      SMTtests2018: [
-        'Team',
-        'Algebra',
-        'Calculus',
-        'Discrete',
-        'Geometry',
-        'General',
-        'Power',
-      ],
-      SMTtb2018: ['Algebra', 'Calculus', 'Discrete', 'Geometry', 'General'],
-      SMTtests2014: [
-        'Team',
-        'Algebra',
-        'Calculus',
-        'Advanced',
-        'Geometry',
-        'General',
-        'Power',
-      ],
-      SMTtb2014: ['Algebra', 'Calculus', 'Advanced', 'Geometry', 'General'],
-      SMTtests2013: [
-        'Team',
-        'Algebra',
-        'Calculus',
-        'Advanced',
-        'Geometry',
-        'General',
-        'Power',
-      ],
-      SMTtb2013: ['Algebra', 'Calculus', 'Advanced', 'Geometry', 'General'],
-      SMTtests2012: [
-        'Team',
-        'Algebra',
-        'Calculus',
-        'Advanced',
-        'Geometry',
-        'General',
-        'Power',
-      ],
-      SMTtb2012: ['Algebra', 'Calculus', 'Advanced', 'Geometry', 'General'],
-      SMTtests2011: [
-        'Team',
-        'Algebra',
-        'Calculus',
-        'Advanced',
-        'Geometry',
-        'General',
-        'Power',
-      ],
-      ASMTtb2015: ['Advanced', 'Algebra', 'Calculus', 'Geometry', 'General'],
-      ASMTtests2015: [
-        'Advanced',
-        'Algebra',
-        'Calculus',
-        'Geometry',
-        'General',
-        'Team',
-        'Power',
-      ],
-      ASMTtb2016: ['Algebra', 'Calculus', 'Discrete', 'Geometry', 'General'],
-      ASMTtests2016: [
-        'Algebra',
-        'Calculus',
-        'Discrete',
-        'Geometry',
-        'General',
-        'Guts',
-        'Power',
-      ],
-      // arpit: continue filling it out in this format
-    }
-
-    if (tb) {
-      return rounds[tournament + 'tb' + year]?.map((x) => getTBRow(x)) ?? []
-    } else {
-      return rounds[tournament + 'tests' + year]?.map((x) => getRow(x)) ?? []
-    }
-  }
-
-  function getResults(year) {
-    let resultLinks = {
-      results2022: [
-        {
-          text: 'Results',
-          url: `/pdfs/smt2022/results.pdf`,
-        },
-        {
-          text: 'International Results',
-          url: `/pdfs/smt2022/international-results.pdf`,
-        },
-      ],
-      results2023: [
-        {
-          text: 'Results',
-          url: `/pdfs/smt2023/results.pdf`,
-        },
-        {
-          text: 'Online Results',
-          url: `/pdfs/smt2023/results-online.pdf`,
-        },
-      ],
-    }
-
-    return resultLinks['results' + year] ?? []
-  }
+  import { paperLink } from '$lib/archive'
+  import { results } from '$lib/editions'
+  import Intro from '$lib/components/Intro.svelte'
+  import Arrow from '$lib/components/Arrow.svelte'
+  export let data
+  $: ({ tournament, year, rounds, tiebreakers } = data)
+  $: links = results.filter(([name]) =>
+    name.startsWith(tournament + ' ' + year)
+  )
 </script>
 
-{#if !isYearSupported}
-  <h2 style="height: 100vh; margin-left: 10px;">
-    This year is not yet supported. <Link url="/" text="Go back" />
-  </h2>
-{:else}
-  <div style="min-height: 100vh;">
-    <br /><br />
-    <Heading text={tournament + " " + year} size={4} textColor="var(--heading-color)" />
-
-    <div style="margin-left: 10vw; margin-right: 10vw;">
-      <PanelBox>
-        <div class="flex">
-          <!-- custom table -->
-          <div
-            style="margin-right: 30px; margin-bottom: 10px; min-height: 100%;"
-          >
-            <h3>Tests</h3>
-            <table>
-              {#each getTableForYear(year, false) as yearRow}
-                <tr>
-                  <td>{yearRow[0]}</td>
-                  <td><Link url={yearRow[1]} text="Problems" /></td>
-                  <td><Link url={yearRow[2]} text="Solutions" /></td>
-                </tr>
+<svelte:head><title>{tournament} {year} · Past problems</title></svelte:head>
+<div class="wrap page">
+  <Intro title="{tournament} {year}" label="Past problems">
+    <a href="/past-tests/problems" class="text-link">← All years</a>
+  </Intro>
+  <div class="tables">
+    {#each [rounds, tiebreakers] as group, index}
+      {#if group.length}
+        <section>
+          <h2>{index ? 'Tiebreakers' : 'Tests'}</h2>
+          {#each group as round}
+            <div class="round">
+              <h3>{round}</h3>
+              {#each ['Problems', 'Solutions'] as kind}
+                <a
+                  aria-label={round + (index ? ' tiebreaker ' : ' ') + kind}
+                  href={paperLink(
+                    tournament,
+                    year,
+                    round,
+                    kind.toLowerCase(),
+                    index
+                  )}
+                  target="_blank"
+                  rel="noreferrer">{kind} <Arrow diagonal /></a
+                >
               {/each}
-            </table>
-          </div>
-
-          {#if year != 2011 && year < 2025  && tournament != "SM3"}
-            <div style="min-height: 100%; height: 100%;">
-              <h3>Tiebreakers</h3>
-              <table>
-                {#each getTableForYear(year, true) as yearRow}
-                  <tr>
-                    <td>{yearRow[0]}</td>
-                    <td><Link url={yearRow[1]} text="Problems" /></td>
-                    <td><Link url={yearRow[2]} text="Solutions" /></td>
-                  </tr>
-                {/each}
-              </table>
             </div>
+          {/each}
+          {#if index === 0 && (year === '2018' || year === '2020')}
+            <p>
+              The {year === '2018' ? 'Power' : 'Guts'} round materials are unavailable
+              for {year}.
+            </p>
           {/if}
-        </div>
-
-        {#if getResults(year).length > 0}
-          <div class="flex" style="margin-top: 5px;">
-            <div style="margin-right: 30px">
-              <strong>Results:</strong>
-            </div>
-            {#each getResults(year) as resultLink}
-              <div style="margin-right: 20px">
-                <Link url={resultLink.url} text={resultLink.text} />
-              </div>
-            {/each}
-          </div>
-        {/if}
-      </PanelBox>
-    </div>
+        </section>
+      {/if}
+    {/each}
   </div>
-{/if}
+  {#if links.length}
+    <div class="band actions">
+      <h2>Results</h2>
+      {#each links as [name, url]}<a class="text-link" href={url}
+          >{name} results <Arrow diagonal /></a
+        >{/each}
+    </div>
+  {/if}
+</div>
 
 <style>
-  table {
-    border-collapse: collapse;
+  .text-link {
+    margin-top: 16px;
   }
-
-  table,
-  td,
-  tr {
-    border: 1px solid var(--black-border);
+  .tables {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 470px), 1fr));
+    gap: 42px;
   }
-
-  td {
-    padding: 5px;
-    min-width: 100px;
+  section {
+    min-width: 0;
   }
-
-  .flex {
+  h2 {
+    font-size: clamp(32px, 3vw, 44px);
+    margin-bottom: 22px;
+  }
+  .round {
     display: flex;
-    flex-direction: row;
-    align-items: stretch;
+    gap: 20px;
+    align-items: center;
+    border-top: 1px solid var(--line);
+    padding: 17px 0;
+  }
+  h3 {
+    font-size: 23px;
+    flex: 1;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 700;
+  }
+  p {
+    margin-top: 15px;
+  }
+  .band {
+    border-radius: 18px;
+    padding: 30px;
+    margin-top: 48px;
+  }
+  .band h2,
+  .band a {
+    margin: 0;
+  }
+  @media (max-width: 550px) {
+    .round {
+      flex-wrap: wrap;
+      gap: 10px 24px;
+    }
+    .round h3 {
+      flex: 0 0 100%;
+    }
+    .band h2 {
+      width: 100%;
+    }
   }
 </style>

@@ -1,7 +1,7 @@
 [
   {
     "question": "How many students may be on a team?",
-    "answer": "Teams must consist of 4 members. Teams with less or more students will not be accepted."
+    "answer": "Teams must consist of 4 members. Teams with fewer or more students will not be accepted."
   },
   {
     "question": "Can I participate in SM3 remotely?",
@@ -9,7 +9,7 @@
   },
   {
     "question": "Do students on the same team have to be from the same school?",
-    "answer": "It is recommended that students form schools teams but not required."
+    "answer": "It is recommended that students form school teams but not required."
   },
   {
     "question": "What schools or organizations can participate in SM3?",
@@ -28,7 +28,7 @@
     "answer": "Yes, you must have at least one authorized adult chaperone present per team who is responsible for the team during the event."
   },
   {
-    "question": "Can I use the problems from previous SM3 tests listed below in my classroom/book/etc?",
+    "question": "Can I use the problems from previous SM3 tests in my classroom/book/etc?",
     "answer": "Yes! Feel free to use any officially released problems, provided you cite us in the format 'Stanford Mini Math Meet [Year] [Round] [Problem #]'"
   }
 ]

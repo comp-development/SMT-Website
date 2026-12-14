@@ -1,240 +1,247 @@
-@import '@fontsource/fira-mono';
-
-:root {
-  font-family: 'Quattrocento', 'Roboto', Arial, -apple-system,
-    BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Quattrocento, Cantarell,
-    'Open Sans', 'Helvetica Neue', sans-serif;
-  --font-mono: 'Fira Mono', monospace;
-  --pure-white: #ffffff;
-  --primary-color: #e5d1d1;
-  --secondary-color: #ebdbdb;
-  --tertiary-color: #f8eded;
-  --heading-color: #651010;
-  --bold-color: #aa1b1b;
-  --accent-color: #dc7291;
-  --paragraph-color: rgba(3, 2, 2, 0.7);
-  --text-color: #444444;
-  --background-without-opacity: rgba(255, 255, 255, 0.7);
-  --column-width: 42rem;
-  --column-margin-top: 4rem;
-
-  --hover-color: #fff6f5;
-  --text-hover-color: #ff9896;
-
-  --background-white: #fffbf0;
-  --background-extra-light: #f0c5c5;
-  --background-light: #e46b6b;
-  --background-medium: #b73a3a;
-  --background-less-dark: #a72222;
-  --background-dark: #981c1d;
-  --background-extra-dark: #7f0304;
-
-  /* table colors */
-  --table-header-color: #f36c6c;
-  --table-color-1: #ffbcbc;
-  --table-color-2: #facbcb;
-
-  --button-color: #981c1d;
-  --selection-color: #c0abdd;
-
-  --black-border: #111111;
+@font-face {
+  font-family: Fraunces;
+  src: url('/fonts/fraunces.woff2');
+  font-weight: 800;
+  font-display: swap;
 }
-
-::-moz-selection {
-  background-color: var(--selection-color);
-  color: black;
+@font-face {
+  font-family: DM;
+  src: url('/fonts/dm.woff2');
+  font-weight: 400 500;
+  font-display: swap;
 }
-
-::selection {
-  background-color: var(--selection-color);
-  color: black;
+@font-face {
+  font-family: DM;
+  src: url('/fonts/dm-bold.woff2');
+  font-weight: 600 800;
+  font-display: swap;
 }
-
+@font-face {
+  font-family: Hand;
+  src: url('/fonts/caveat.woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
 body {
-  min-height: 100vh;
   margin: 0;
-  overflow-x: hidden;
-  background-color: var(--primary-color);
-  background: linear-gradient(
-    180deg,
-    var(--primary-color) 0%,
-    var(--secondary-color) 10.45%,
-    var(--tertiary-color) 41.35%
-  );
+  font: 500 17px/1.55 DM, sans-serif;
+  background: #fff9ec;
 }
-
-body::before {
-  content: '';
-  width: 80vw;
-  height: 100vh;
-  position: absolute;
-  top: 0;
-  left: 10vw;
-  z-index: -1;
-  background: radial-gradient(
-    50% 50% at 50% 50%,
-    var(--pure-white) 0%,
-    rgba(255, 255, 255, 0) 100%
-  );
-  opacity: 0.05;
-}
-
-#svelte {
+.site {
+  color: var(--ink);
+  background: var(--paper);
+  --copy: #43232c;
+  --line: color-mix(in srgb, var(--ink) 24%, transparent);
+  --serif: Fraunces, Georgia, serif;
+  --gutter: min(6.5vw, 96px);
+  --width: min(87%, 1280px);
+  --edge: 1.6px solid var(--ink);
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
-
+main {
+  flex: 1;
+}
 h1,
-p {
-  font-weight: 400;
-  color: var(--paragraph-color);
+h2,
+h3,
+h4,
+p,
+figure {
+  margin: 0;
 }
-
-p {
-  line-height: 1.5;
+h1,
+h2,
+h3,
+h4,
+.display {
+  font: 800 1em/1.04 var(--serif);
+  letter-spacing: -0.045em;
+  color: var(--ink);
+  text-wrap: balance;
 }
-
-a {
-  color: var(--accent-color);
-  text-decoration: none;
-}
-
-b {
-  color: var(--bold-color);
-  text-decoration: none;
-}
-
-a:hover {
-  text-decoration: underline;
-}
-
 h1 {
-  font-size: 2rem;
-  text-align: center;
+  font-size: clamp(45px, 6.1vw, 90px);
 }
-
-pre {
-  font-size: 16px;
-  font-family: var(--font-mono);
-  background-color: rgba(255, 255, 255, 0.45);
-  border-radius: 3px;
-  box-shadow: 2px 2px 6px rgb(255 255 255 / 25%);
-  padding: 0.5em;
-  overflow-x: auto;
-  color: var(--text-color);
+h2 {
+  font-size: clamp(34px, 4.1vw, 60px);
 }
-
-input,
+h3 {
+  font-size: clamp(25px, 2.3vw, 36px);
+}
+h4 {
+  font-size: 23px;
+}
+a,
 button {
-  font-size: inherit;
-  font-family: inherit;
+  color: inherit;
+  font: inherit;
 }
-
-button:focus:not(:focus-visible) {
-  outline: none;
+a {
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
 }
-
-@media (min-width: 720px) {
-  h1 {
-    font-size: 2.4rem;
-  }
+a:hover {
+  text-decoration-thickness: 3px;
 }
-
-.flex {
-  display: flex;
+button,
+summary {
+  cursor: pointer;
+}
+button {
+  border: 0;
+  padding: 0;
+  background: transparent;
+}
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+:focus-visible {
+  outline: 3px solid #1e7d87;
+  outline-offset: 4px;
+}
+img,
+svg {
+  max-width: 100%;
+  display: block;
+}
+img {
+  height: auto;
+}
+.wrap {
+  width: var(--width);
+  margin-inline: auto;
+}
+.page {
+  padding-bottom: clamp(60px, 8vw, 115px);
+}
+.button,
+.text-link {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-}
-
-.glow {
-  font-size: 70px;
-  font-weight: 600;
-  color: #fff;
   text-align: center;
-  margin: 0;
-  padding: 0px 10px;
+  gap: 0.7em;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  font-size: clamp(15px, 1.3vw, 19px);
 }
-
-.topbuttons {
-  background-color: var(--button-color);
-  border-radius: 50px;
-  padding: 10px 20px;
-  margin: 5px;
-  color: white;
-  width: max-content;
-  max-width: 60%;
+.button {
+  border: var(--edge);
+  padding: 0.88em 1.45em;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 99px;
+  transition: transform 0.15s, box-shadow 0.15s;
 }
-
-.compbuttons {
-  background-color: var(--button-color);
-  border-radius: 50px;
-  padding: 10px 20px;
-  margin: 5px;
-  color: white;
-  width: max-content;
-  max-width: 60%;
+.button.outline {
+  background: transparent;
+  color: var(--ink);
 }
-
-@media screen and (max-width: 900px) {
-  .glow {
-    font-size: 50px;
-  }
-
-  .topbuttons {
-    padding: 10px 50px;
-  }
+.button:hover,
+.button:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 0 var(--highlight);
 }
-
-.grid-three {
+.text-link {
+  border-bottom: 2px solid;
+  padding: 0.24em 0;
+}
+.text-link:hover {
+  border-color: var(--highlight);
+}
+.button svg,
+.text-link svg {
+  width: 1.16em;
+  height: 1.16em;
+}
+.eyebrow {
+  text-transform: uppercase;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.105em;
+}
+.sheet {
+  background: var(--paper);
+  border: var(--edge);
+  border-radius: 20px;
+  box-shadow: 0 4px var(--ink);
+}
+.band {
+  background: var(--tint);
+  padding-block: clamp(36px, 5vw, 76px);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 16px 28px;
+  flex-wrap: wrap;
+}
+details > summary {
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+:target {
+  scroll-margin-top: 24px;
+}
+.dialog {
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid;
+  border-radius: 22px;
+  padding: clamp(24px, 4vw, 44px);
+  width: min(92%, 500px);
+  max-height: 90dvh;
+  overflow: auto;
+}
+.dialog::backdrop {
+  background: rgb(46 4 22 / 0.56);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.dismiss {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  border: 1.5px solid;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
   display: grid;
-  column-gap: 10px;
-  grid-template-columns: 33% 33% 33%;
+  place-items: center;
+  background: var(--paper);
+  font: 24px/1 DM;
 }
-
-.sign-up {
-  margin-bottom: 5px;
-  border: 2px solid rgb(255, 255, 255, 0.7);
-  border-radius: 10px;
-  background-color: transparent;
-  outline: none;
-  padding: 10px 20px;
-  font-size: 15px;
-  cursor: pointer;
-  color: rgb(255, 255, 255, 0.7);
+.dismiss:hover {
+  background: var(--tint);
 }
-
-.sign-up:hover {
-  background-color: var(--background-extra-dark);
-}
-
-.section-wrapper {
-  margin-left: auto;
-  margin-right: auto;
-  margin-top: 0rem;
-  margin-bottom: 5rem;
-  max-width: 66.67%;
-  display: flex;
-}
-.col-sm {
-  max-width: 50%;
-}
-.section-item {
-  padding: 10px;
-}
-.buttons-wrapper {
-  margin-left: auto;
-  margin-right: auto;
-  display: flex;
-  justify-content: space-evenly;
-}
-
-@media screen and (max-width: 500px) {
-  .section-wrapper {
-    max-width: 100% !important;
-    width: 100% !important;
+@media (max-width: 740px) {
+  .site {
+    --width: 89%;
+    --gutter: 5.5vw;
   }
-  .buttons-wrapper {
-    flex-direction: column;
+  body {
+    font-size: 16px;
+  }
+  .eyebrow {
+    font-size: 12px;
+  }
+  .sheet {
+    border-radius: 14px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
   }
 }

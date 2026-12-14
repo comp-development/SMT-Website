@@ -17,7 +17,7 @@
   },
   {
     "question": "Can international teams participate in SMT Online? If so, how do they register?",
-    "answer": "Yes, as long as they are able to take the tests in PDT time."
+    "answer": "Yes, as long as they are able to take the tests in PDT."
   },
   {
     "question": "Will SMT Online have Awards?",
@@ -36,7 +36,7 @@
     "answer": "If you have little or no experience with contest math, we strongly recommend you take the General Test. Looking at past tests will help you get a sense of the difficulty of each test."
   },
   {
-    "question": "Can I use the problems from previous SMT tests listed below in my classroom/book/etc?",
+    "question": "Can I use the problems from previous SMT tests in my classroom/book/etc?",
     "answer": "Yes! Feel free to use these problems provided you cite us in the format (Stanford Math Tournament [Year] [Round] [Problem #])"
   }
 ]

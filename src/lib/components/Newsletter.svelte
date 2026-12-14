@@ -1,241 +1,125 @@
 <script>
-  import { user } from '$lib/store'
-  import { enhance, applyAction } from '$app/forms';
-  export let show = false
-  import Fa from 'svelte-fa'
-  import { faX } from '@fortawesome/free-solid-svg-icons'
-
-  async function handleSubmit({ formData, cancel }){
-    if (
-      formData.get("firstName") == '' ||
-      formData.get("lastName") == '' ||
-      formData.get("email") == '' ||
-      formData.get("grade") == '' ||
-      formData.get("b_c80101147f7690b2cd88056c7_10f0771adf") != '' ||   //Honeypot for bots 
-      !formData.get("email").match(
-        /^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*$/
-      )
-    ) {
-      alert('Please fill out all required fields');
-      cancel();
-    }else{
-      return async ({ result }) => {
-        show = !show;
-        alert('Subscribed!');
-        await applyAction(result);
-      }
+  import { enhance } from '$app/forms'
+  let dialog
+  let pending = false
+  let message = ''
+  let subscribed = false
+  export function open() {
+    if (!pending) {
+      message = ''
+      subscribed = false
+    }
+    dialog.showModal()
+  }
+  function submit() {
+    pending = true
+    message = ''
+    return ({ result }) => {
+      pending = false
+      subscribed = result.type === 'success' && result.data?.success
+      if (!subscribed)
+        message =
+          'We couldn’t add you to the list. Please try again or email us.'
     }
   }
 </script>
 
-{#if show}
-  <div class="surround">
-    <div class="form">
-      <link
-        href="//cdn-images.mailchimp.com/embedcode/classic-071822.css"
-        rel="stylesheet"
-        type="text/css"
-      />
-      <div id="mc_embed_signup">
-        <button
-          style="position: absolute; top: 10px; right: 10px; border: none; background-color: transparent;"
-          on:click={() => {
-            show = !show
-            user.update((u) => (u = false))
-          }}
-        >
-          <Fa icon={faX} style="color: gray;cursor:pointer;" />
-        </button>
-        <form
-          novalidate
-          method="POST"
-          action="?/subscribe"
-          use:enhance={handleSubmit}
-        >
-          <div id="mc_embed_signup_scroll">
-            <div>
-              <h2 style="margin: 0; padding:0;">
-                <strong>Join the SMT Mailing List!</strong>
-              </h2>
-              <br />
-              <p style="margin: 0; padding:0;">
-                Sign up for our mailing list for date announcements, deadlines,
-                and more!
-              </p>
-              <br />
-            </div>
-            <div class="mc-field-group">
-              <label for="mce-FNAME"
-                >First Name <span class="asterisk">*</span></label
-              >
-              <input
-                type="text"
-                name="firstName"
-                class=""
-                id="mce-FNAME"
-                required
-              />
-              <span id="mce-FNAME-HELPERTEXT" class="helper_text" />
-            </div>
-            <div class="mc-field-group">
-              <label for="mce-LNAME"
-                >Last Name <span class="asterisk">*</span></label
-              >
-              <input
-                type="text"
-                name="lastName"
-                class=""
-                id="mce-LNAME"
-              />
-              <span id="mce-LNAME-HELPERTEXT" class="helper_text" />
-            </div>
-            <div class="mc-field-group">
-              <label for="mce-EMAIL"
-                >Email Address <span class="asterisk">*</span>
-              </label>
-              <input
-                type="email"
-                name="email"
-                class="required email"
-                id="mce-EMAIL"
-                required
-              />
-              <span id="mce-EMAIL-HELPERTEXT" class="helper_text" />
-            </div>
-            <div class="mc-field-group">
-              <label for="mce-undefined"
-                >Student Grade (2025-26) <span class="asterisk">*</span></label
-              >
-              <select
-                name="grade"
-                class=""
-                id="mce-undefined"
-              >
-                <option value="" />
-                <option value="1">1</option>
-                <option value="2">2</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
-                <option value="6">6</option>
-                <option value="7">7</option>
-                <option value="8">8</option>
-                <option value="9">9</option>
-                <option value="10">10</option>
-                <option value="11">11</option>
-                <option value="12">12</option>
-                <option value="13+">N/A</option>
-              </select>
-              <span id="mce-GRADE-HELPERTEXT" class="helper_text" />
-            <div>
-              <div
-                style="position: absolute; left: -5000px;"
-                aria-hidden="true"
-              >
-                <input
-                  type="text"
-                  name="b_c80101147f7690b2cd88056c7_10f0771adf"
-                  tabindex="-1"
-                  value=""
-                />
-              </div>
-              <div class="optionalParent">
-                <div class="clear foot"> 
-                  <button 
-                    style="min-height: 50px" 
-                    class="button">
-                    Subscribe
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </form>
-      </div>
-    </div>
-  </div>
-{/if}
+<dialog class="dialog" bind:this={dialog} aria-labelledby="newsletter-title">
+  <button class="dismiss" aria-label="Close" on:click={() => dialog.close()}
+    >×</button
+  >
+  <h2 id="newsletter-title">
+    {subscribed ? 'You’re on the list!' : 'Get updates'}
+  </h2>
+  {#if subscribed}
+    <p>Thanks for joining the SMT mailing list.</p>
+    <button class="button" on:click={() => dialog.close()}>Done</button>
+  {:else}
+    <p>
+      Join the SMT mailing list for tournament dates, registration openings and
+      deadline reminders.
+    </p>
+    <form action="/?/subscribe" method="post" use:enhance={submit}>
+      <label
+        >First name<input
+          name="firstName"
+          autocomplete="given-name"
+          required
+          maxlength="100"
+        /></label
+      >
+      <label
+        >Last name<input
+          name="lastName"
+          autocomplete="family-name"
+          required
+          maxlength="100"
+        /></label
+      >
+      <label
+        >Email address<input
+          name="email"
+          type="email"
+          autocomplete="email"
+          required
+          maxlength="254"
+        /></label
+      >
+      <label
+        >Student grade<select name="grade" required>
+          <option value="">Choose a grade</option>
+          {#each Array(12) as _, i}<option value={i + 1}>{i + 1}</option>{/each}
+          <option value="13+">Not applicable</option>
+        </select></label
+      >
+      <input hidden name="website" tabindex="-1" autocomplete="off" />
+      {#if message}<div role="alert">
+          {message}
+          <a href="mailto:info@StanfordMathTournament.org">Contact SMT</a>
+        </div>{/if}
+      <button class="button" disabled={pending}
+        >{pending ? 'Subscribing…' : 'Subscribe'}</button
+      >
+    </form>
+  {/if}
+</dialog>
 
 <style>
-  .surround {
-    background-color: rgba(0, 0, 0, 0.4);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    position: fixed;
-    top: 0px;
-    width: 100%;
-    height: 100vh !important;
-    z-index: 100;
+  h2 {
+    font-size: 36px;
+    padding-right: 24px;
   }
-
-  #mc_embed_signup {
-    background: #fff;
-    clear: left;
-    width: 400px;
-    padding: 5px;
-    padding-right: 10px;
-    border-radius: 15px;
-    position: relative;
-    grid-template-columns: 4fr;
+  p {
+    margin: 16px 0;
   }
-
-  @media only screen and (max-width: 450px) {
-    #mc_embed_signup {
-      width: 300px;
-    }
+  form {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
   }
-
-  @media only screen and (max-width: 350px) {
-    #mc_embed_signup {
-      width: 90%;
-    }
+  form > * {
+    grid-column: 1/-1;
   }
-
-  #mc_embed_signup .foot {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .button {
-    width: 100% !important;
-    margin: 0 !important;
-    padding: 4px !important;
-    border-radius: 50px !important;
-    background-color: #981c1d !important;
-  }
-
-  .button:hover {
-    background-color: #981c1d !important;
-  }
-
-  #mc_embed_signup_scroll {
-    margin: 0 !important;
-    width: 100%;
-    height: 400px;
-    overflow-y: scroll;
-    padding: 0 !important;
-  }
-
-  #mc_embed_signup .mc-field-group select,
-  #mc_embed_signup .mc-field-group input {
-    border: 1px solid rgb(199, 199, 199);
-    outline: none;
-    border-radius: 50px;
-    width: 98% !important;
-    color: rgb(95, 95, 95);
+  label {
+    font-weight: 700;
     font-size: 15px;
-    padding: 10px 0px 10px 7px !important;
+    min-width: 0;
   }
-
-  #mc_embed_signup .mc-field-group select {
-    width: 100% !important;
+  label:nth-child(-n + 2) {
+    grid-column: auto;
   }
-
-  #mc_embed_signup .mc-field-group select:focus,
-  #mc_embed_signup .mc-field-group input:focus {
-    border: 1px solid #981c1d;
-    outline: none;
+  input,
+  select {
+    width: 100%;
+    font: 500 16px DM;
+    border: 1.5px solid var(--ink);
+    background: white;
+    color: var(--ink);
+    padding: 12px;
+    margin-top: 4px;
+    border-radius: 10px;
+  }
+  .button {
+    margin-top: 10px;
   }
 </style>

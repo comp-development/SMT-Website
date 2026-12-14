@@ -1,11 +1,11 @@
 [
   {
     "question": "How many students may be on a team?",
-    "answer": "Teams must consist of 5-6 members. Teams with less or more students will not be accepted."
+    "answer": "Teams must consist of 5-6 members. Teams with fewer or more students will not be accepted."
   },
   {
     "question": "Which students may participate in SMT 2027 in-person?",
-    "answer": "Students must be in high school to participate in SMT 2027 in-person. However, SMT 2027 Online is open to students of all grades."
+    "answer": "Students must be in high school to participate in SMT 2027 in-person. However, SMT 2027 Online is open to students in high school and below."
   },
   {
     "question": "Can I participate in SMT remotely?",
@@ -44,7 +44,7 @@
     "answer": "Yes, you must have at least one authorized adult chaperone present per team who is responsible for the team during the tournament. This can be a parent of a team member or a coach."
   },
   {
-    "question": "Can I use the problems from previous SMT tests listed below in my classroom/book/etc?",
+    "question": "Can I use the problems from previous SMT tests in my classroom/book/etc?",
     "answer": "Yes! Feel free to use any officially released problems, provided you cite us in the format 'Stanford Math Tournament [Year] [Round] [Problem #]'"
   }
 ]

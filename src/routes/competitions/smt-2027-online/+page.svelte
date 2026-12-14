@@ -1,18 +1,7 @@
 <script>
-  import Heading from '$lib/components/Heading.svelte'
-  import Link from '$lib/components/Link.svelte'
-  import PageHeader from '$lib/components/PageHeader.svelte'
-  import FlexBox from '$lib/components/FlexBox.svelte'
-  import Table from '$lib/components/Table.svelte'
+  import EventGuide from '$lib/components/EventGuide.svelte'
   import FormattedTable from '$lib/components/FormattedTable.svelte'
-  import PanelBox from '$lib/components/PanelBox.svelte'
-  import Timeline from '$lib/components/timeline/Timeline.svelte'
-  import TimelineElement from '$lib/components/timeline/TimelineElement.svelte'
-  import HeaderButton from '$lib/components/HeaderButton.svelte'
-  import QA from '$lib/components/FAQitem.svelte'
   import Questions from '$lib/FAQ-smt-2027-online.json'
-
-  let windowWidth
 
   const scheduleData = [
     ['Event', 'Time (PDT)', 'Students', 'Students', 'Students'],
@@ -50,13 +39,6 @@
       'PotD #5',
       'PotD #5',
       'PotD #5',
-    ],
-    [
-      "<font style='font-size: 150%'>Activities</font>",
-      'Saturday',
-      'Puzzle Hunt',
-      'Puzzle Hunt',
-      'Puzzle Hunt',
     ],
     [
       "<font style='font-size: 150%'>Activities</font>",
@@ -129,13 +111,6 @@
       'Awards',
     ],
   ]
-  const scheduleStyles = [
-    'width: auto;',
-    'width: 1px; white-space: nowrap;',
-    'width: auto;',
-    'width: auto;',
-    'width: auto;',
-  ]
 
   const testData = [
     ['', '', 'Summary', '# of Questions', 'Duration', '% of Team Score'],
@@ -180,119 +155,70 @@
       '20%',
     ],
   ]
-
-  const testStyles = [
-    'font-weight: bold; font-size: 120%; color: var(--bold-color); width: 1px',
-    'font-weight:bold; color: var(--bold-color); width: 1px',
-    'width: auto',
-    'width: 1 px',
-    'width: 1 px',
-    'width: 1 px',
+  const sections = [
+    ['overview', 'Overview'],
+    ['contest-schedule', 'Contest Schedule'],
+    ['test-information', 'Test Information'],
+    ['anti-cheating-measures', 'Anti-Cheating Measures'],
   ]
-
-  const formLink = 'https://comp.mt'
 </script>
 
-<svelte:head>
-  <title>SMT 2027 Online</title>
-</svelte:head>
+<EventGuide
+  title="Stanford Math Tournament 2027 Online"
+  year={2027}
+  online
+  {sections}
+  questions={Questions}
+>
+  <section id="overview">
+    <h2>Overview</h2>
+    <dl>
+      <div>
+        <dt>Date</dt>
+        <dd>To be announced</dd>
+      </div>
+      <div>
+        <dt>Location</dt>
+        <dd>Online</dd>
+      </div>
+      <div>
+        <dt>Who</dt>
+        <dd>Students in high school and below, from anywhere in the world.*</dd>
+      </div>
+      <div>
+        <dt>Team size</dt>
+        <dd>5-6</dd>
+      </div>
+      <div>
+        <dt>Cost</dt>
+        <dd>$25-$35 per student**</dd>
+      </div>
+    </dl>
+    <p>
+      *The team formation rules for our in-person tournament do not apply here.
+      Any students in high school or below can register with any team, or as an
+      individual! <br />
+      **Humanitix charges around $2.00 per student in service fees.
+    </p>
+    <p><b>Registration for SMT 2027 Online isn't open yet.</b></p>
+  </section>
 
-<svelte:window bind:innerWidth={windowWidth} />
+  <section id="contest-schedule">
+    <h2>Contest Schedule</h2>
+    <FormattedTable data={scheduleData} label="Contest Schedule" />
+    <p>
+      <i>
+        *Dates and final schedule coming out soon. All times are in PDT.
+        Schedule and activities subject to change. Note that there is built-in
+        buffer time to explain instructions and assist with technical
+        difficulties.
+      </i>
+    </p>
+  </section>
 
-<br /><br />
-<Heading
-  text="Stanford Math Tournament 2027 Online"
-  size={4}
-  textColor="var(--heading-color)"
-/>
-<Heading text="Overview" size={2.5} />
-<div class="section-wrapper">
-  <PanelBox>
-    <div style="padding: 10px;">
-      <p>
-        <strong>DATE:</strong> Coming out soon <br />
-        <strong>LOCATION:</strong> Online <br />
-        <strong>WHO:</strong> Students in high school and below, from anywhere
-        in the world.* <br />
-        <strong>TEAM SIZE:</strong> 5-6 <br />
-        <strong>COST:</strong> $25-$35 per student** <br />
-        <br />
-        *The team formation rules for our in-person tournament do not apply here.
-        Any students in high school or below can register with any team, or as an
-        individual! <br />
-        **Humanitix charges around $2.00 per student in service fees.
-        <br />
-        <br />
-        <b>Registration for SMT 2027 Online isn't open yet.</b>
-      </p>
-      <!-- Uncomment this once applications are open
-      <HeaderButton
-        text="Register for SMT Online!"
-        href={formLink}
-        newTab="true"
-        isSmall
-        centered
-      />
-      -->
-    </div>
-  </PanelBox>
-</div>
-
-<br />
-
-<!-- <Heading text="Registration Information" size={2.5} /> 
-<div class="section-wrapper" >
-    <PanelBox >
-        <div class="button-wrapper">
-            <HeaderButton
-                text="Eventbrite"
-                href="https://smt2024online.eventbrite.com/"
-                newTab=true
-                isSmall
-                centered
-            />      
-            <HeaderButton
-                text="ContestDojo"
-                href={"https://contestdojo.com"}
-                newTab=true
-                isSmall
-                centered
-            /> 
-        </div>
-        <FormattedTable
-            data={registrationData}
-            colStyles={registrationStyles}
-        />
-        <p style="text-align: center">Questions or issues? Reach out to <a href='mailto:info@StanfordMathTournament.org'>info@StanfordMathTournament.org</a></p>
-    </PanelBox>
-</div>-->
-
-<!-- Registration Timeline hidden until SMT 2027 Online dates and registration are live -->
-
-<Heading text="Contest Schedule" size={2.5} style="margin-top: 5rem" />
-<div class="schedule-wrapper section-wrapper">
-  <FlexBox>
-    <PanelBox>
-      <FormattedTable data={scheduleData} colStyles={scheduleStyles} />
-      <p style="margin-top: 2px; margin-bottom: 0px;">
-        <i>
-          *Dates and final schedule coming out soon. All times are in PDT.
-          Schedule and activities subject to change. Note that there is built-in
-          buffer time to explain instructions and assist with technical
-          difficulties.
-        </i>
-      </p>
-    </PanelBox>
-  </FlexBox>
-</div>
-
-
-<!-- This is OLD TEST INFORMATION, format for 2026 test information is different, so we commented it out -->
- <Heading text="Test Information" size={2.5} />
-
-<div class="section-wrapper">
-  <PanelBox>
-    <FormattedTable data={testData} colStyles={testStyles} />
+  <section id="test-information">
+    <h2>Test Information</h2>
+    <FormattedTable data={testData} label="Test Information" />
     <p>
       The <strong>Power Round</strong> is a 50-minute exam focused on proof-writing.
       The content of the test focuses on a single subject matter that is usually
@@ -308,7 +234,6 @@
       have less specialized mathematical background.
       <br /><i>The General Test is worth 60% of the Subject Tests</i>.
     </p>
-
     <p>
       The <strong>Subject Tests</strong> are two 50-minute individual exams
       consisting of 10 short answer questions. The subjects offered are
@@ -323,13 +248,10 @@
       round in order to gain access to the next. Subsequent rounds are both harder
       and worth more points than previous rounds.
     </p>
-  </PanelBox>
-</div>
-<br /> 
+  </section>
 
-<Heading text="Anti-Cheating Measures" size={2.5} />
-<div class="section-wrapper">
-  <PanelBox>
+  <section id="anti-cheating-measures">
+    <h2>Anti-Cheating Measures</h2>
     <p>
       This year, SMT Online is implementing additional anti-cheating measures to
       ensure a fair competition. These measures include, but are not limited to:
@@ -346,16 +268,15 @@
         below.
       </li>
       <li>
-        <strong>Scratch Work Submissions:</strong> Students will be required to 
-        submit their scratch work after the completion of each test. This scratch
-         work should make the student's thought process for each problem reasonably clear.
+        <strong>Scratch Work Submissions:</strong> Students will be required to submit
+        their scratch work after the completion of each test. This scratch work should
+        make the student's thought process for each problem reasonably clear.
       </li>
       <li>
         <strong>Post-tournament review:</strong> After the tournament, students and
         teams flagged as suspicious will be reviewed for potential cheating.
       </li>
     </ul>
-
     <p>
       During and after tournament day, SMT will look for patterns of suspicious
       behavior. If substantial evidence suggests that a participant may have
@@ -373,57 +294,14 @@
       </li>
       <li>All rounds must be recorded.</li>
     </ul>
-
     <p>
       Affected participants will be contacted shortly after the tournament, and
       must submit satisfactory recordings within 48 hours.
     </p>
-
     <p>
       Furthermore, if SMT has strong evidence that cheating occurred
       systematically throughout a team, then that team will be prohibited from
       participating in any SMT events for one year.
     </p>
-  </PanelBox>
-</div>
-<!--
-<Heading text="COVID-19 Policy" size={2.5} />
-<div class="section-wrapper">
-    <PanelBox>
-        <div style="padding: 10px;">
-            <p>Proof of Vaccination and Proof of Negative COVID test within 24 hours of the start of the program are required. Students looking to request exemption from this protocol would have to email <a href="mailto:protectminors@stanford.edu">protectminors@stanford.edu</a>.</p>
-        </div>
-    </PanelBox>
-</div>
--->
-<Heading text="FAQ" size={2.5} />
-<section>
-  <FlexBox wrap={true}>
-    {#each Questions as QAitem}
-      <QA question={QAitem.question} answer={QAitem.answer} />
-    {/each}
-  </FlexBox>
-</section>
-
-<style>
-  /* Add your styling here */
-  .button-wrapper {
-    display: flex;
-    padding: 10px;
-  }
-
-  .button-wrapper > * {
-    margin-right: 10px; /* Adjust as needed for spacing */
-  }
-
-  @media (max-width: 768px) {
-    .button-wrapper {
-      flex-direction: column;
-    }
-
-    .button-wrapper > * {
-      margin-right: 0;
-      margin-bottom: 10px;
-    }
-  }
-</style>
+  </section>
+</EventGuide>
