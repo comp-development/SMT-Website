@@ -137,8 +137,8 @@ img {
   padding: 0.88em 1.45em;
   background: var(--ink);
   color: var(--paper);
-  border-radius: 99px;
-  transition: transform 0.15s, box-shadow 0.15s;
+  border-radius: 5px;
+  transition: background 0.15s, color 0.15s;
 }
 .button.outline {
   background: transparent;
@@ -146,8 +146,8 @@ img {
 }
 .button:hover,
 .button:focus-visible {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 0 var(--highlight);
+  background: var(--accent);
+  color: var(--ink);
 }
 .text-link {
   border-bottom: 2px solid;
@@ -160,18 +160,6 @@ img {
 .text-link svg {
   width: 1.16em;
   height: 1.16em;
-}
-.eyebrow {
-  text-transform: uppercase;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 0.105em;
-}
-.sheet {
-  background: var(--paper);
-  border: var(--edge);
-  border-radius: 20px;
-  box-shadow: 0 4px var(--ink);
 }
 .band {
   background: var(--tint);
@@ -196,7 +184,7 @@ summary::-webkit-details-marker {
   background: var(--paper);
   color: var(--ink);
   border: 2px solid;
-  border-radius: 22px;
+  border-radius: 8px;
   padding: clamp(24px, 4vw, 44px);
   width: min(92%, 500px);
   max-height: 90dvh;
@@ -231,12 +219,6 @@ body:has(dialog[open]) {
   }
   body {
     font-size: 16px;
-  }
-  .eyebrow {
-    font-size: 12px;
-  }
-  .sheet {
-    border-radius: 14px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

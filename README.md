@@ -25,7 +25,7 @@ To contribute, choose an issue from the Taskade to work on and create a new bran
 
 ## Tournament editions
 
-The homepage uses the active edition in `src/lib/editions.js`. Store each event’s poster and decorative art under its own directory in `static/editions`. Keep the official SMT brand files separate. The header uses the original color logo and the footer uses the white one.
+The homepage uses the active edition in `src/lib/editions.js`. Store each event’s poster and decorative art under its own directory in `static/editions`. Keep the official SMT brand files separate. The header and footer use the original white SMT monogram.
 
 For a new season, add the campus and online guides with their own FAQs, then update the active year, links, palette, artwork, homepage announcements, and registration page. Move finished events into the archive list in `src/lib/archive.js` while preserving their public URLs. Published problems and solutions belong in `static/pdfs`. Run `node --test` to check the archive and `npm run build` to build the site.
 

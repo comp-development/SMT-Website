@@ -211,7 +211,7 @@
       **Humanitix charges around $2.00 per student in service fees.
     </p>
     <a class="text-link" target="_blank" rel="noreferrer" href={formLink}
-      >2026 registration form (archived)</a
+      >2026 registration page (closed)</a
     >
   </section>
 

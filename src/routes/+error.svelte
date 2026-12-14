@@ -9,12 +9,11 @@
 >
 <div class="wrap page">
   <Intro
-    title={$page.status === 404 ? 'Page not found' : 'Something went wrong'}
-    label={'Error ' + $page.status}
+    title={$page.status === 404 ? 'Page not found' : 'Error ' + $page.status}
     image={current.track}
     intro={$page.status === 404
-      ? 'We couldn’t find this page. Try the homepage or browse the problem archive.'
-      : 'Please try again in a few minutes.'}
+      ? 'This page does not exist or may have moved. Head back to the homepage or browse past problems.'
+      : 'Something went wrong while loading this page. Please try again in a few minutes.'}
   />
   <div class="actions">
     <a class="button" href="/">Go home</a><a

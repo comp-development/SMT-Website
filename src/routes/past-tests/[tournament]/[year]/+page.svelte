@@ -12,7 +12,7 @@
 
 <svelte:head><title>{tournament} {year} · Past problems</title></svelte:head>
 <div class="wrap page">
-  <Intro title="{tournament} {year}" label="Past problems">
+  <Intro title="{tournament} {year}">
     <a href="/past-tests/problems" class="text-link">← All years</a>
   </Intro>
   <div class="tables">
@@ -96,7 +96,7 @@
     margin-top: 15px;
   }
   .band {
-    border-radius: 18px;
+    border-radius: 5px;
     padding: 30px;
     margin-top: 48px;
   }

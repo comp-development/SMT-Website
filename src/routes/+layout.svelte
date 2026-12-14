@@ -31,7 +31,7 @@
             alt="SMT logo"
           />Stanford Math<br />Tournament</a
         >
-        <button class="button" on:click={subscribe}>Get updates</button>
+        <button class="button" on:click={subscribe}>Mailing list</button>
       </div>
       <div>
         <h2>Tournaments</h2>
@@ -47,7 +47,7 @@
           href="/past-tests/results">Results</a
         ><a href="/rules">Rules</a><a href="/puzzlehunt">Puzzlehunt</a>
       </div>
-      <div>
+      <div class="community">
         <h2>Community</h2>
         <a href="/our-team">Our team</a><a href="/partners">Partners</a><a
           href="/photos"
@@ -109,8 +109,12 @@
     letter-spacing: -0.04em;
   }
   .identity button {
-    background: var(--paper);
-    color: var(--ink);
+    background: none;
+    color: var(--paper);
+    padding: 6px 0;
+    border: 0;
+    border-bottom: 1px solid;
+    border-radius: 0;
     margin-top: 15px;
     font-size: 16px;
   }
@@ -146,15 +150,27 @@
       font-size: 14px;
       padding-top: 32px;
     }
+    .community {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 14px;
+    }
+    .community h2 {
+      grid-column: 1/-1;
+    }
+    .community a {
+      margin: 3px 0;
+    }
     .identity a {
-      font-size: 22px;
+      font-size: clamp(18px, 5.4vw, 22px);
     }
     .identity img {
       width: 44px;
     }
     .identity button {
       font-size: 14px;
-      padding: 11px 16px;
+      padding: 11px 0;
     }
     footer h2 {
       font-size: 19px;

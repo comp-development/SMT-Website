@@ -173,13 +173,12 @@
       target="_blank"
       rel="noreferrer"
       href={'https://forms.gle/8TCVsQ8pPbWsVwmi8'}
-      >2025 registration form (archived)</a
+      >2025 registration form (closed)</a
     >
   </section>
 
   <section id="registration-timeline">
     <h2>Registration Timeline</h2>
-    -->
     <ol class="timeline">
       <li>
         <strong>August 11th, 2025:</strong> Closed Registration Begins
@@ -248,7 +247,7 @@
     <p>
       <strong>Additional Activities!</strong> <br />
       After the Treelay Round ends and before lunch, students will participate in
-      other activities.
+      additional activities.
     </p>
     <p />
   </section>

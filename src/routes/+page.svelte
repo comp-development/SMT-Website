@@ -25,12 +25,12 @@
     ><br />Tournament
   </h1>
   <p>
-    A math competition for students around the world, run by Stanford students
-    on campus and online.
+    A math tournament organized by Stanford students, held on campus for US high
+    schoolers and online for students worldwide.
   </p>
   <div class="row">
     <a class="primary" href="#events"
-      >Explore SMT {current.year}
+      >SMT {current.year} details
       <svg
         aria-hidden="true"
         viewBox="0 0 20 20"
@@ -93,7 +93,7 @@
 <section class="events" id="events">
   <div class="wrap">
     <div class="head">
-      <h2>Two ways to compete</h2>
+      <h2>How to compete</h2>
       <div class="date">
         <svg
           aria-hidden="true"
@@ -146,10 +146,11 @@
           ></summary
         >
         <p>
-          Apply with your school, an eligible local math organization, or on
-          your own. Teams have 5–6 students. The $30 fee per student includes a
-          shirt and two meals. Financial aid is available. Applications haven’t
-          opened yet.
+          About 800 US high schoolers compete on campus in teams of 5–6. Apply
+          through your school, a qualifying local math organization, or
+          individually for team matching. The $30 fee includes a shirt, Friday
+          dinner, and Saturday lunch, and financial aid is available.
+          Applications are not open yet.
         </p>
         <a class="text-link" href={current.campus}>SMT at Stanford <Arrow /></a>
       </details>
@@ -191,9 +192,10 @@
           ></summary
         >
         <p>
-          Register on your own or with friends from any school. Teams have 5–6
-          students. Entry is $25–35 per student. The contest runs on Pacific
-          time. Registration hasn’t opened yet.
+          High school and younger students anywhere in the world compete on
+          Pacific time in teams of 5–6. Register on your own or with teammates
+          from any school. Entry is $25–35 per student, and registration is not
+          open yet.
         </p>
         <a class="text-link" href={current.online}>SMT Online <Arrow /></a>
       </details>
@@ -203,13 +205,13 @@
 <div class="archive wrap">
   <img src={mini.crest} alt="{mini.year} Stanford Mini Math Meet crest" />
   <div>
-    <small>From the archive · November {mini.year}</small>
     <h2>Stanford Mini Math Meet</h2>
     <p>
-      Teams of four US middle schoolers tried Hidden Gems, Bingo and a campus
-      Puzzlehunt at this introduction to contest math.
+      SM3 introduces US middle schoolers with little prior contest experience to
+      math competitions on campus. In November {mini.year}, teams of four took
+      part in Hidden Gems, Bingo, and a Puzzlehunt.
     </p>
-    <a class="text-link" href={mini.url}>Explore SM3 {mini.year} <Arrow /></a>
+    <a class="text-link" href={mini.url}>See SM3 {mini.year} <Arrow /></a>
   </div>
   <img src={mini.fossil} class="bone" alt="" />
 </div>
@@ -219,17 +221,18 @@
     <div>
       <h2>What is SMT?</h2>
       <p>
-        Stanford students run the Stanford Math Tournament with support from the
-        Stanford Undergraduate Mathematics Organization (SUMO) and the Stanford
-        Department of Mathematics. More than 2,000 students from around the
-        world competed in 2025.
+        Stanford students run SMT to bring challenging team and individual math
+        problems to students worldwide. Supported by the Stanford Undergraduate
+        Mathematics Organization (SUMO) and the Stanford Department of
+        Mathematics, the tournament drew more than 2,000 participants globally
+        in 2025.
       </p>
       <a class="text-link" href="/our-team">Meet the team <Arrow /></a>
     </div>
     <figure>
       <img
         src="/sample-problem.png"
-        alt="For natural numbers a and b with b square-free, the infinite continued fraction 20 + 1/(20 + 1/(20 + …)) equals a + √b. What is a + √b?"
+        alt="There are natural numbers a and b, where b is square-free, for which 20 + 1/(20 + 1/(20 + …)) = a + √b. What is a + √b?"
         loading="lazy"
       />
       <figcaption>
@@ -446,11 +449,8 @@
     gap: min(2.1vw, 31px);
   }
   details {
-    border: var(--edge);
-    border-radius: min(1.3vw, 19px);
-    background: var(--paper);
-    box-shadow: 0 min(0.32vw, 5px) var(--ink);
-    padding: min(2.3vw, 34px);
+    border-top: var(--edge);
+    padding: min(2.3vw, 34px) 0 0;
     align-self: start;
   }
   summary {
@@ -506,12 +506,6 @@
   }
   .archive div {
     flex: 1;
-  }
-  .archive small {
-    font-size: clamp(12px, 1.1vw, 16px);
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
   }
   .archive p {
     font-size: clamp(16px, 1.35vw, 20px);
@@ -616,10 +610,7 @@
       gap: 4vw;
     }
     details {
-      padding: 5vw 4vw;
-      border-radius: 3vw;
-      border-width: 1.4px;
-      box-shadow: 0 0.65vw var(--ink);
+      padding: 5vw 0 1vw;
     }
     summary {
       gap: 3.6vw;
@@ -642,20 +633,33 @@
       margin-top: 4vw;
       padding-top: 4vw;
     }
-    .archive {
-      padding: 9vw 0;
+    .archive.wrap {
+      display: grid;
+      grid-template-columns: 1fr min(22vw, 110px);
+      padding: 8vw 0;
       gap: 4vw;
-      align-items: start;
+    }
+    .archive div {
+      display: contents;
     }
     .archive img {
-      width: 21vw;
+      grid-column: 2;
+      grid-row: 1;
+      width: 100%;
+    }
+    .archive p,
+    .archive .text-link {
+      grid-column: 1/-1;
+      justify-self: start;
+      margin: 0;
     }
     .archive .bone {
       display: none;
     }
     .archive h2 {
-      font-size: 6.25vw;
-      margin: 2vw 0;
+      grid-column: 1;
+      grid-row: 1;
+      margin: 0;
     }
     .archive p {
       font-size: clamp(14px, 3.5vw, 18px);
@@ -679,12 +683,12 @@
     font-size: clamp(15px, 1.3vw, 19px);
   }
   .primary {
-    border-radius: 100px;
-    transition: transform 0.2s, box-shadow 0.2s;
+    border-radius: 5px;
   }
-  .primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px var(--highlight);
+  .row .primary:hover {
+    opacity: 1;
+    color: var(--ink);
+    background: var(--accent);
   }
   .secondary:hover {
     border-color: var(--highlight);
@@ -743,10 +747,7 @@
     }
 
     .archive h2 {
-      font-size: clamp(25px, 6vw, 33px);
-    }
-    .archive img {
-      align-self: start;
+      font-size: clamp(27px, 8vw, 46px);
     }
   }
 
@@ -762,7 +763,7 @@
   }
   figure img {
     border: 1.5px solid var(--ink);
-    border-radius: 14px;
+    border-radius: 4px;
   }
   @media (max-width: 740px) {
     .about .wrap {

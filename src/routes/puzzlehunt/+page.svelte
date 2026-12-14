@@ -9,14 +9,14 @@
   <Intro
     title="Puzzlehunt"
     image={current.track}
-    intro="The SMT Puzzlehunt runs on the Friday before SMT, during the Mini Math Meet and at Stanford Admit Weekend."
+    intro="We run the SMT Puzzlehunt the Friday before SMT, during SM3 and at Stanford Admit Weekend."
   />
-  <section class="sheet">
+  <section>
     <figure><img alt="" src={current.frame} /><span>SMT 2025</span></figure>
     <div>
       <h2>2025 SMT Puzzlehunt</h2>
       <p>
-        Try the 2025 hunt online on myus while we build a fuller archive of past
+        Play the 2025 hunt on myus. We are building a fuller archive of past
         puzzles.
       </p>
       <a
@@ -39,7 +39,8 @@
     grid-template-columns: 1fr 1fr;
     gap: 6%;
     align-items: center;
-    padding: 4%;
+    border-top: var(--edge);
+    padding: 4% 0;
   }
   figure {
     position: relative;
@@ -71,7 +72,7 @@
     section {
       grid-template-columns: 1fr;
       gap: 22px;
-      padding: 24px;
+      padding: 24px 0;
     }
     figure span {
       font-size: 10vw;

@@ -208,10 +208,9 @@
     <FormattedTable data={scheduleData} label="Contest Schedule" />
     <p>
       <i>
-        *Dates and final schedule coming out soon. All times are in PDT.
-        Schedule and activities subject to change. Note that there is built-in
-        buffer time to explain instructions and assist with technical
-        difficulties.
+        Dates and the final schedule are coming soon. All times are in PDT and
+        may change, with buffer time built in for instructions and technical
+        issues.
       </i>
     </p>
   </section>
@@ -220,33 +219,30 @@
     <h2>Test Information</h2>
     <FormattedTable data={testData} label="Test Information" />
     <p>
-      The <strong>Power Round</strong> is a 50-minute exam focused on proof-writing.
-      The content of the test focuses on a single subject matter that is usually
-      significantly different from traditional competitive math problems.
+      The <strong>Power Round</strong> is a 50-minute proof-writing exam on a single
+      topic that usually looks quite different from traditional contest math.
     </p>
     <p>
-      The <strong>Team Round</strong> is a 50-minute exam consisting of 15 short
-      answer questions.
+      The <strong>Team Round</strong> is a 50-minute exam with 15 short-answer questions.
     </p>
     <p>
-      The <strong>General Test</strong> is a 110-minute individual exam
-      consisting of 25 short answer questions that is designed for students that
-      have less specialized mathematical background.
-      <br /><i>The General Test is worth 60% of the Subject Tests</i>.
+      The <strong>General Test</strong> is a 110-minute individual exam with 25
+      short-answer questions, designed for students with a less specialized math
+      background.
+      <br /><i>The General Test is worth 60% of the Subject Tests.</i>
     </p>
     <p>
-      The <strong>Subject Tests</strong> are two 50-minute individual exams
-      consisting of 10 short answer questions. The subjects offered are
-      <strong>
-        Algebra, Calculus, Discrete (Number Theory & Combinatorics), and
-        Geometry.
-      </strong>
+      The <strong>Subject Tests</strong> are two 50-minute individual exams with
+      10 short-answer questions each. Choose two from
+      <strong
+        >Algebra, Calculus, Discrete (Number Theory & Combinatorics), and
+        Geometry</strong
+      >.
     </p>
     <p>
-      The <strong>Guts Round</strong> is an 80 minute live-scored team exam consisting
-      of 8 series of 4 questions each, whereby teams must submit answers to a previous
-      round in order to gain access to the next. Subsequent rounds are both harder
-      and worth more points than previous rounds.
+      The <strong>Guts Round</strong> is an 80-minute live-scored team exam with
+      8 sets of 4 questions. Teams turn in one set to unlock the next, and later
+      sets get harder and count for more points.
     </p>
   </section>
 

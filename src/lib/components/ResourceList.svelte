@@ -29,8 +29,7 @@
     text-decoration: none;
   }
   a:hover .open {
-    background: var(--accent);
-    transform: rotate(12deg);
+    transform: translate(3px, -3px);
   }
   .number {
     font: normal clamp(26px, 3vw, 44px) Hand;
@@ -50,10 +49,8 @@
     flex: none;
     width: 48px;
     height: 48px;
-    border: var(--edge);
-    border-radius: 50%;
     margin-left: auto;
-    background: var(--tint);
+    transition: transform 0.15s;
   }
   @media (max-width: 600px) {
     .number {

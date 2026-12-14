@@ -8,7 +8,7 @@
 <div class="wrap page">
   <Intro
     title="Past results"
-    intro="Open the published results for a tournament or explore past problems and solutions."
+    intro="Published results from past SMT tournaments."
   >
     <a class="text-link" href="/past-tests/problems">Browse past problems</a>
   </Intro>

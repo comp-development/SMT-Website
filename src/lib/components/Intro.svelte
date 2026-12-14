@@ -1,67 +1,57 @@
 <script>
-  import { current } from '$lib/editions'
   export let title
   export let intro = ''
-  export let image = current.leaf
+  export let image = ''
   export let alt = ''
-  export let label = ''
 </script>
 
 <div class="intro">
-  <div>
-    {#if label}<p class="eyebrow">{label}</p>{/if}
+  <div class="heading">
     <h1>{title}</h1>
-    {#if intro}<p class="lead">{intro}</p>{/if}
-    <slot />
+    {#if image}<img src={image} {alt} />{/if}
   </div>
-  {#if image}<img src={image} {alt} />{/if}
+  {#if intro}<p class="lead">{intro}</p>{/if}
+  <slot />
 </div>
 
 <style>
   .intro {
+    padding: clamp(30px, 4.2vw, 64px) 0 clamp(22px, 2.6vw, 40px);
+    position: relative;
+  }
+  .heading {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 24px;
-    padding: clamp(42px, 5vw, 76px) 0;
+    gap: clamp(12px, 2.2vw, 32px);
   }
-  .eyebrow {
-    margin-bottom: 14px;
+  h1 {
+    font-size: clamp(44px, 5.4vw, 82px);
+    line-height: 1;
   }
   .lead {
-    font-size: clamp(17px, 1.55vw, 22px);
-    line-height: 1.48;
-    max-width: 59ch;
+    font-size: clamp(17px, 1.4vw, 21px);
+    line-height: 1.45;
+    max-width: 64ch;
     color: var(--copy);
-    margin-top: 18px;
+    margin-top: 14px;
     text-wrap: pretty;
   }
   img {
-    width: clamp(108px, 13vw, 170px);
-    height: auto;
+    width: clamp(52px, 6vw, 95px);
     transform: rotate(7deg);
     mix-blend-mode: multiply;
-    margin-right: 3%;
   }
   @media (max-width: 740px) {
-    .intro {
-      position: relative;
-      display: block;
+    h1 {
+      font-size: clamp(36px, 9.8vw, 54px);
     }
-    .intro img {
-      width: 56px;
-      position: absolute;
-      right: 0;
-      top: 34px;
-      margin: 0;
+    img {
+      width: 12vw;
+      flex-shrink: 0;
     }
-    .intro h1 {
-      font-size: clamp(31px, 9vw, 54px);
-      overflow-wrap: anywhere;
-      margin-right: 62px;
-    }
-    .eyebrow {
-      margin-right: 67px;
+    .lead {
+      font-size: 16px;
+      margin-top: 12px;
     }
   }
 </style>

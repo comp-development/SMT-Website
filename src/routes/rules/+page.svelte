@@ -17,27 +17,27 @@
     [
       'Test information',
       testInfo,
-      'Compare the mathematical topics expected on each individual and team test.',
+      'Mathematical topics expected on each individual and team test.',
     ],
     [
       'Scoring',
       rulesScoring,
-      'Find round durations, point values, tournament scoring, awards and the process for filing a protest.',
+      'Round durations, point values, scoring, awards and how to file a protest.',
     ],
     [
       'Honor code',
       cheating,
-      'Participants agree to uphold academic honesty and follow the Code of Conduct and the Stanford Honor Code.',
+      'Academic honesty rules under the Code of Conduct and the Stanford Honor Code.',
     ],
     [
       'Answer format',
       answerformat,
-      'Check the required format before you submit. Only answers in the specified format receive credit.',
+      'Required answer formats. Only answers in the specified format receive credit.',
     ],
     [
       'Notation',
       notation,
-      'Review the mathematical symbols and conventions used on SMT tests.',
+      'Mathematical symbols and conventions used on SMT tests.',
     ],
   ]
 </script>
@@ -47,7 +47,7 @@
   <Intro
     title="SMT rules"
     image={current.sticker}
-    intro="Choosing a test or getting ready for tournament day? Start with the topics for each round, then review scoring and how to submit your answers."
+    intro="Test topics, scoring, conduct rules and answer formats for SMT."
   />
   <ResourceList {resources} />
 </div>

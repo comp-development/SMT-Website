@@ -19,7 +19,7 @@
       subscribed = result.type === 'success' && result.data?.success
       if (!subscribed)
         message =
-          'We couldn’t add you to the list. Please try again or email us.'
+          'Your signup did not go through. Please try again or email us.'
     }
   }
 </script>
@@ -29,14 +29,14 @@
     >×</button
   >
   <h2 id="newsletter-title">
-    {subscribed ? 'You’re on the list!' : 'Get updates'}
+    {subscribed ? 'You’re subscribed' : 'SMT mailing list'}
   </h2>
   {#if subscribed}
-    <p>Thanks for joining the SMT mailing list.</p>
+    <p>We’ll email you when dates and registration open.</p>
     <button class="button" on:click={() => dialog.close()}>Done</button>
   {:else}
     <p>
-      Join the SMT mailing list for tournament dates, registration openings and
+      Sign up for tournament date announcements, registration openings, and
       deadline reminders.
     </p>
     <form action="/?/subscribe" method="post" use:enhance={submit}>

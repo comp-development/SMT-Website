@@ -8,7 +8,7 @@
   <Intro
     title="SMT {current.year} registration"
     image={current.poster}
-    intro="Campus applications and online registration haven’t opened yet. Check your eligibility or join the mailing list for date announcements."
+    intro="Campus applications and online registration are not open yet. Review eligibility and format details below, or join the mailing list for date announcements."
   />
   <div class="actions">
     <a class="button" href={current.campus}>SMT at Stanford</a>

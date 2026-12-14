@@ -15,7 +15,7 @@
   <Intro
     title="Past problems"
     image={current.sticker}
-    intro="Pick a tournament and year to find problems, solutions and tiebreakers. When reusing a problem, please cite the tournament, year, round and problem number."
+    intro="Problems, solutions and tiebreakers by tournament and year. Cite the tournament, year, round and problem number when reusing a problem."
   >
     <div class="actions">
       <a href="#events" class="text-link">Past tournaments ↓</a><a
@@ -25,7 +25,7 @@
     </div>
   </Intro>
   {#each Object.entries(tests) as [name, years]}
-    <section class="collection sheet">
+    <section class="collection">
       <div>
         <h2>{name}</h2>
         <p>{descriptions[name]}</p>
@@ -42,7 +42,9 @@
   {/each}
   <section id="events">
     <h2>Past tournaments</h2>
-    <p>Explore past schedules, activities, rules and registration details.</p>
+    <p>
+      Schedules, activities, rules and registration details from past years.
+    </p>
     {#each archives as archive}
       <div class="edition">
         <h3>{archive.year}</h3>
@@ -77,12 +79,9 @@
     display: grid;
     grid-template-columns: 1fr 2fr;
     gap: 28px;
-    padding: clamp(20px, 3vw, 44px);
-    margin-bottom: 26px;
+    padding-block: clamp(24px, 2.8vw, 40px);
+    border-top: var(--edge);
     align-items: start;
-  }
-  .collection:first-of-type {
-    background: var(--tint);
   }
   .collection h2 {
     font-size: 40px;
@@ -94,25 +93,22 @@
   .years {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
-    gap: 12px;
+    gap: 8px 18px;
   }
   .years a {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 6px;
-    border: var(--edge);
-    border-radius: 12px;
-    padding: 14px;
-    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    padding: 10px 0;
     font-size: 19px;
     font-weight: 700;
     text-decoration: none;
-    max-width: 155px;
   }
   .years a:hover {
-    box-shadow: 0 2px var(--ink);
-    background: var(--accent);
+    border-color: currentColor;
+    background: var(--tint);
   }
   #events {
     padding-top: 55px;
@@ -161,7 +157,7 @@
     }
     .years a {
       font-size: 16px;
-      padding: 11px 9px;
+      padding: 11px 2px;
     }
   }
 </style>

@@ -165,7 +165,7 @@
       target="_blank"
       rel="noreferrer"
       href={'https://forms.gle/qgzo3i2H9trWgrxHA'}
-      >2026 registration form (archived)</a
+      >2026 registration form (closed)</a
     >
   </section>
 
@@ -225,7 +225,7 @@
     </p>
     <p>
       <strong>Additional Activities!</strong> <br />
-      After lunch, students will participate in other activities or SM3 Puzzlehunt.
+      After lunch, students will participate in additional activities or SM3 Puzzlehunt.
     </p>
     <p>
       <strong>Puzzlehunt</strong> will be a series of puzzles related to SM3's

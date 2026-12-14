@@ -6,10 +6,10 @@
 <div class="wrap page">
   <Intro
     title="Stanford Math Tournament"
-    intro="Looking for a tournament or a past problem?"
+    intro="This link does not point to a specific page. Visit the SMT homepage or browse past problems."
   />
   <div class="actions">
-    <a href="/" class="button">Visit SMT</a><a
+    <a href="/" class="button">SMT homepage</a><a
       href="/past-tests/problems"
       class="text-link">Browse past problems</a
     >

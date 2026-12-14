@@ -44,18 +44,32 @@
 <svelte:head><title>Our team · SMT</title></svelte:head>
 <div class="wrap page">
   <Intro
-    title="The SMT team"
-    intro="Meet the Stanford students who write the problems, build the technology and bring our tournaments together."
+    title="Our team"
+    intro="Stanford students who write problems, build our software and organize SMT and SM3."
   />
-  <div class="filters" aria-label="Filter team members" role="group">
+  <div class="filters" aria-label="Filter by group" role="group">
     {#each Object.entries(roles) as [key, label]}
       <button
-        class="button"
-        class:outline={key !== role}
+        class="filter"
         aria-pressed={key === role}
         on:click={() => (role = key)}>{label}</button
       >
     {/each}
+  </div>
+  <div class="picker">
+    <select bind:value={role} aria-label="Filter by group">
+      {#each Object.entries(roles) as [key, label]}
+        <option value={key}>{label}</option>
+      {/each}
+    </select>
+    <svg aria-hidden="true" viewBox="0 0 18 10" width="18" height="10">
+      <path
+        d="M1 1 9 9 17 1"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      />
+    </svg>
   </div>
   {#each titles as group}
     {@const people = members.filter(
@@ -67,7 +81,7 @@
         <div class="people">
           {#each people as person}
             <button
-              class="person sheet"
+              class="person"
               aria-haspopup="dialog"
               on:click={() => show(person)}
             >
@@ -109,54 +123,78 @@
 <style>
   .filters {
     display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
+    gap: clamp(25px, 3.2vw, 52px);
+    border-bottom: 1px solid var(--line);
   }
-  .button {
-    font-size: 16px;
-    padding: 12px 18px;
+  .filter {
+    padding: 10px 0 14px;
+    font-size: clamp(15px, 1.25vw, 19px);
+    font-weight: 700;
+    position: relative;
+  }
+  .filter[aria-pressed='true']::after,
+  .filter:hover::after {
+    content: '';
+    height: 5px;
+    position: absolute;
+    bottom: -2px;
+    left: -2px;
+    right: -2px;
+    background: currentColor;
+    clip-path: polygon(1% 37%, 49% 0, 99% 15%, 100% 78%, 42% 89%, 0 100%);
+  }
+  .filter[aria-pressed='false']:hover::after {
+    background: var(--highlight);
+  }
+  .picker {
+    display: none;
   }
   section {
-    margin-top: 50px;
+    margin-top: clamp(26px, 3vw, 48px);
   }
   h2 {
-    font-size: clamp(30px, 3.2vw, 44px);
+    font-size: clamp(30px, 2.8vw, 42px);
   }
   .people {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
-    gap: 26px 20px;
-    margin-top: 24px;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(24px, 2.7vw, 44px) clamp(16px, 2vw, 32px);
+    margin-top: clamp(16px, 1.55vw, 24px);
+    align-items: start;
   }
   .person {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    padding: 24px 12px;
-    transition: transform 0.2s;
+    text-align: left;
+    min-width: 0;
+    gap: 5px;
   }
-  .person:hover,
-  .person:focus-visible {
-    background: var(--tint);
-    transform: rotate(-1.5deg) translateY(-4px);
+  .person:hover .display,
+  .person:focus-visible .display {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--highlight);
+    text-decoration-thickness: 3px;
   }
   img {
     object-fit: cover;
-    border-radius: 50%;
     aspect-ratio: 1;
-    border: var(--edge);
     background: var(--tint);
+    border-radius: 3px;
   }
   .person img {
-    width: 64%;
+    width: 100%;
+    margin-bottom: 8px;
   }
   .display {
-    font-size: 25px;
-    margin: 18px 0 8px;
+    font-size: clamp(22px, 1.78vw, 27px);
+    overflow-wrap: anywhere;
+    max-width: 100%;
+    letter-spacing: -0.036em;
   }
   small {
     font-size: 14px;
-    line-height: 1.35;
+    line-height: 1.4;
     color: var(--copy);
   }
   .dialog {
@@ -174,31 +212,54 @@
     margin-top: 18px;
     overflow-wrap: anywhere;
   }
+  @media (max-width: 1130px) {
+    .people {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 930px) {
+    .filters {
+      display: none;
+    }
+    .picker {
+      position: relative;
+      display: flex;
+      align-items: center;
+      border-block: 1px solid var(--ink);
+    }
+    select {
+      appearance: none;
+      width: 100%;
+      padding: 12px 32px 12px 0;
+      background: none;
+      border: none;
+      color: inherit;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .picker svg {
+      position: absolute;
+      right: 5px;
+      pointer-events: none;
+    }
+    .people {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
   @media (max-width: 600px) {
     .people {
-      grid-template-columns: 1fr 1fr;
-      gap: 17px 12px;
-    }
-    .button {
-      font-size: 14px;
-      padding: 10px 13px;
-    }
-    .filters {
-      gap: 7px;
-    }
-    .person {
-      padding: 15px 8px;
-    }
-    .person img {
-      width: 78%;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 16px;
     }
     .display {
-      font-size: 20px;
-      overflow-wrap: anywhere;
-      max-width: 100%;
+      font-size: clamp(19px, 5.2vw, 23px);
     }
     small {
       font-size: 13px;
+    }
+    .person img {
+      margin-bottom: 5px;
     }
   }
 </style>

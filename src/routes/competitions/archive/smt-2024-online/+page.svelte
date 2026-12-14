@@ -232,7 +232,7 @@
       </div>
     </dl>
     <a class="text-link" target="_blank" rel="noreferrer" href={formLink}
-      >2024 registration form (archived)</a
+      >2024 registration page (closed)</a
     >
   </section>
 

@@ -50,167 +50,188 @@
 </script>
 
 <svelte:window on:keydown={escape} on:click={outside} on:focusin={outside} />
-<header class="wrap">
-  <a href="/" class="brand display" aria-label="Stanford Math Tournament home"
-    ><img src="/SMT Color.png" alt="SMT logo" width="55" height="55" />SMT</a
-  >
-  <nav aria-label="Main" class:mobile bind:this={nav} id="main-nav">
-    <div class="events">
-      <button
-        bind:this={events}
-        on:click={() => (expanded = !expanded)}
-        aria-expanded={expanded}
-        aria-controls="tournaments"
-        >Tournaments <svg width="14" height="14" aria-hidden="true"
-          ><path
-            d="M2 5 7 10 12 5"
-            stroke="currentColor"
-            stroke-width="2"
-            fill="none"
-          /></svg
-        ></button
-      >
-      <div id="tournaments" hidden={!expanded}>
-        {#each competitions as [label, url]}<a href={url} on:click={close}
-            >{label}</a
-          >{/each}
-      </div>
-    </div>
-    {#each links as [label, url]}
-      <a
-        href={url}
-        aria-current={$page.url.pathname === url ? 'page' : undefined}
-        on:click={close}>{label}</a
-      >
-    {/each}
-  </nav>
-  <button class="button outline" on:click={subscribe}
-    ><svg
-      aria-hidden="true"
-      viewBox="0 0 22 18"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="1.8"
-      ><rect x="1" y="2" width="20" height="14" rx="2" /><path
-        d="M1 4 11 10 21 4"
-      /></svg
-    >Get updates</button
-  >
-  <button
-    class="toggle"
-    bind:this={toggle}
-    aria-label={mobile ? 'Close menu' : 'Open menu'}
-    aria-expanded={mobile}
-    aria-controls="main-nav"
-    on:click={toggleMenu}
-  >
-    <svg aria-hidden="true" width="24" height="24"
-      ><path
-        d={mobile ? 'M3 3L21 21M21 3L3 21' : 'M0 4H24M0 12H24M0 20H24'}
-        stroke="currentColor"
-        stroke-width="2.5"
-      /></svg
+<header>
+  <div class="wrap">
+    <a href="/" class="brand" aria-label="Stanford Math Tournament home"
+      ><img src="/SMT White.png" alt="SMT logo" width="60" height="61" /></a
     >
-  </button>
+    <nav aria-label="Main" class:mobile bind:this={nav} id="main-nav">
+      <div class="events">
+        <button
+          bind:this={events}
+          on:click={() => (expanded = !expanded)}
+          aria-expanded={expanded}
+          aria-controls="tournaments"
+          >Tournaments <svg width="14" height="14" aria-hidden="true"
+            ><path
+              d="M2 5 7 10 12 5"
+              stroke="currentColor"
+              stroke-width="2"
+              fill="none"
+            /></svg
+          ></button
+        >
+        <div id="tournaments" hidden={!expanded}>
+          {#each competitions as [label, url]}<a href={url} on:click={close}
+              >{label}</a
+            >{/each}
+        </div>
+      </div>
+      {#each links as [label, url]}
+        <a
+          href={url}
+          aria-current={$page.url.pathname === url ? 'page' : undefined}
+          on:click={close}>{label}</a
+        >
+      {/each}
+    </nav>
+    <button class="button outline" on:click={subscribe}
+      ><svg
+        aria-hidden="true"
+        viewBox="0 0 22 18"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        ><rect x="1" y="2" width="20" height="14" rx="2" /><path
+          d="M1 4 11 10 21 4"
+        /></svg
+      >Mailing list</button
+    >
+    <button
+      class="toggle"
+      bind:this={toggle}
+      aria-label={mobile ? 'Close menu' : 'Open menu'}
+      aria-expanded={mobile}
+      aria-controls="main-nav"
+      on:click={toggleMenu}
+    >
+      <svg aria-hidden="true" width="24" height="24"
+        ><path
+          d={mobile ? 'M3 3L21 21M21 3L3 21' : 'M0 4H24M0 12H24M0 20H24'}
+          stroke="currentColor"
+          stroke-width="2.5"
+        /></svg
+      >
+    </button>
+  </div>
 </header>
 
 <style>
-  header,
+  header {
+    position: relative;
+    z-index: 5;
+    background: var(--ink);
+    color: var(--paper);
+  }
+  .wrap,
   nav,
-  .brand,
   .events button {
     display: flex;
     align-items: center;
   }
-  header {
-    position: relative;
-    z-index: 5;
-    justify-content: space-between;
-    height: clamp(78px, 7.2vw, 106px);
-    border-bottom: var(--edge);
+  .wrap {
+    height: clamp(80px, 6.2vw, 90px);
+    gap: clamp(32px, 4vw, 64px);
   }
   a {
     text-decoration: none;
   }
-  .brand {
-    font-size: clamp(36px, 3.5vw, 52px);
-    gap: 0.12em;
-    letter-spacing: -0.06em;
-  }
   .brand img {
-    width: 1.16em;
+    width: auto;
+    height: clamp(52px, 4.2vw, 62px);
   }
   nav {
-    gap: clamp(16px, 2vw, 32px);
+    gap: clamp(20px, 2.35vw, 38px);
     font-size: clamp(15px, 1.23vw, 18px);
     font-weight: 700;
   }
   nav a:hover,
   nav button:hover,
-  nav a[aria-current] {
+  nav a[aria-current],
+  .button:hover {
     text-decoration: underline;
+    text-decoration-color: var(--highlight);
     text-decoration-thickness: 2px;
-    text-underline-offset: 5px;
+    text-underline-offset: 6px;
   }
   .events {
     position: relative;
   }
   .events button {
-    gap: 0.5em;
+    gap: 0.46em;
   }
   .events button[aria-expanded='true'] svg {
     transform: rotate(180deg);
   }
   #tournaments {
     position: absolute;
-    top: calc(100% + 14px);
-    left: -20px;
+    top: calc(100% + 16px);
+    left: -18px;
     background: var(--paper);
-    box-shadow: 0 4px var(--ink);
+    color: var(--ink);
     border: var(--edge);
-    border-radius: 16px;
-    padding: 10px;
+    padding: 6px 0;
     width: max-content;
   }
   #tournaments a {
     display: block;
-    padding: 10px 15px;
-    border-radius: 8px;
+    padding: 11px 18px;
   }
   #tournaments a:hover {
     background: var(--tint);
     text-decoration: none;
   }
-  .button {
-    padding: 0.66em 1.14em;
+  .button.outline {
+    margin-left: auto;
+    padding: 12px 0;
+    font-size: clamp(15px, 1.23vw, 18px);
+    background: none;
+    border: 0;
+    color: inherit;
+  }
+  .button svg {
+    color: var(--highlight);
   }
   .toggle {
     display: none;
   }
+  header :focus-visible {
+    outline-color: var(--accent);
+  }
   @media (max-width: 1090px) {
+    .wrap {
+      gap: 20px;
+      height: 72px;
+    }
+    .brand img {
+      height: 48px;
+    }
     nav {
       display: none;
       position: absolute;
       top: 100%;
       left: 0;
       width: 100%;
+      color: var(--ink);
       background: var(--paper);
-      border: var(--edge);
-      border-radius: 0 0 18px 18px;
-      padding: 12px 24px 16px;
-      box-shadow: 0 4px var(--ink);
-      max-height: calc(100dvh - 90px);
+      border-bottom: var(--edge);
+      padding: 10px var(--gutter) 18px;
+      max-height: calc(100dvh - 80px);
       overflow: auto;
     }
     nav.mobile {
       display: block;
     }
-    nav a,
+    nav > a,
     .events button {
       display: flex;
-      padding: 11px 0;
-      font-size: 17px;
+      padding: 12px 0;
+      font-size: 18px;
       width: 100%;
+      border-bottom: 1px solid var(--line);
+    }
+    nav > a:last-child {
+      border: 0;
     }
     .events button {
       justify-content: space-between;
@@ -218,13 +239,9 @@
     #tournaments {
       position: static;
       width: auto;
+      border: 0;
+      padding: 5px 0;
       background: var(--tint);
-      border: none;
-      box-shadow: none;
-      padding: 5px;
-    }
-    .button {
-      margin-left: auto;
     }
     .toggle {
       display: grid;
@@ -232,22 +249,14 @@
       height: 44px;
       width: 44px;
       margin-right: -10px;
-      margin-left: 10px;
     }
   }
   @media (max-width: 600px) {
-    header {
-      height: 70px;
+    .wrap {
+      height: 66px;
     }
-    .brand {
-      font-size: 31px;
-    }
-    .button {
-      font-size: 14px;
-      padding: 0.68em 1em;
-    }
-    .button svg {
-      display: none;
+    .brand img {
+      height: 45px;
     }
   }
 </style>
