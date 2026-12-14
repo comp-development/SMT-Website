@@ -1,5 +1,5 @@
 <script>
-  import { current, mini } from '$lib/editions'
+  import { current, editions } from '$lib/editions'
   import Intro from './Intro.svelte'
   export let title
   export let questions
@@ -9,12 +9,8 @@
   export let middle = false
   $: archived = middle || year !== current.year
   $: image = middle
-    ? year === mini.year
-      ? mini.crest
-      : '/SM3OFFICIALLOGO_vectorized.svg'
-    : archived
-    ? '/SMT Color.png'
-    : current.poster
+    ? editions.SM3[year]?.crest ?? '/SM3OFFICIALLOGO_vectorized.svg'
+    : editions.SMT[year]?.poster ?? '/SMT Color.png'
   $: label =
     (archived ? 'Tournament archive · ' : '') +
     (middle ? 'Middle school' : online ? 'Worldwide' : 'At Stanford')

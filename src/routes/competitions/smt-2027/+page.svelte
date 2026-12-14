@@ -177,7 +177,7 @@
       'Power',
       "<i style='font-size:80%'>Team</i><br>Proof-Based",
       'TBD',
-      "80'",
+      '80 min',
       '30%',
     ],
     [
@@ -185,7 +185,7 @@
       'Team',
       "<i style='font-size:80%'>Team</i><br>Short Answer",
       '15',
-      "50'",
+      '50 min',
       '20%',
     ],
     [
@@ -193,7 +193,7 @@
       'General',
       "<i style='font-size:80%'>Individual</i><br>Mixed topics<br><i style='font-size:80%'>Worth 60% of Subject Tests</i>",
       '25',
-      "110'",
+      '110 min',
       '30%',
     ],
     [
@@ -201,7 +201,7 @@
       'Subject',
       "<i style='font-size:80%'>Individual</i><br><font style='font-size: 100%'>Algebra&nbsp|&nbspCalculus&nbsp|&nbspDiscrete&nbsp|&nbspGeometry</font><br><i style='font-size:80%'>Pick two</i>",
       '10',
-      "50'",
+      '50 min',
       '30%',
     ],
     [
@@ -209,7 +209,7 @@
       'Guts',
       "<i style='font-size:80%'>Team</i><br>Live-scored",
       "32<br><i style='font-size:80%'>8 sets of 4</i>",
-      "80'",
+      '80 min',
       '20%',
     ],
   ]
@@ -352,9 +352,9 @@
     <FormattedTable data={scheduleData} label="Contest Schedule" />
     <p>
       <i>
-        *Dates and final schedule coming out soon. Schedule and activities
-        subject to change. Note that there is built-in buffer time to explain
-        instructions and assist with technical difficulties.
+        All times are Pacific time. Dates and the final schedule will be
+        announced soon. The schedule may change and includes time for
+        instructions and technical support.
       </i>
     </p>
   </section>

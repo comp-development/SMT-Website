@@ -1,5 +1,5 @@
 // Keep past event artwork attached to its edition when next year's poster arrives.
-export const current = {
+const smt2027 = {
   year: 2027,
   campus: '/competitions/smt-2027',
   online: '/competitions/smt-2027-online',
@@ -16,12 +16,16 @@ export const current = {
   tint: '#ffdbdc',
 }
 
-export const mini = {
+const sm32026 = {
   year: 2026,
   url: '/competitions/sm3-2026',
   crest: '/editions/sm3-2026/crest.webp',
   fossil: '/editions/sm3-2026/skeleton.webp',
 }
+
+export const editions = { SMT: { 2027: smt2027 }, SM3: { 2026: sm32026 } }
+export const current = editions.SMT[2027]
+export const mini = editions.SM3[2026]
 
 export const results = [
   [

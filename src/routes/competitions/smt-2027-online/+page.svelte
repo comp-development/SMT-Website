@@ -239,7 +239,7 @@
       consisting of 10 short answer questions. The subjects offered are
       <strong>
         Algebra, Calculus, Discrete (Number Theory & Combinatorics), and
-        Geometry
+        Geometry.
       </strong>
     </p>
     <p>

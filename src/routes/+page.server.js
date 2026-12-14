@@ -16,7 +16,7 @@ export const actions = {
       firstName.length > 100 ||
       lastName.length > 100 ||
       email.length > 254 ||
-      !/^\S+@[^@\s]+\.[^@\s]+$/.test(email) ||
+      !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ||
       !/^([1-9]|1[0-2]|13\+)$/.test(grade)
     )
       return fail(400)

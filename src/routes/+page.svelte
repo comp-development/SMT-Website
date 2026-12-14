@@ -201,7 +201,7 @@
   </div>
 </section>
 <div class="archive wrap">
-  <img src={mini.crest} alt="2026 Stanford Mini Math Meet crest" />
+  <img src={mini.crest} alt="{mini.year} Stanford Mini Math Meet crest" />
   <div>
     <small>From the archive · November {mini.year}</small>
     <h2>Stanford Mini Math Meet</h2>
@@ -227,7 +227,11 @@
       <a class="text-link" href="/our-team">Meet the team <Arrow /></a>
     </div>
     <figure>
-      <img src="/sample-problem.png" alt="Sample math problem" loading="lazy" />
+      <img
+        src="/sample-problem.png"
+        alt="For natural numbers a and b with b square-free, the infinite continued fraction 20 + 1/(20 + 1/(20 + …)) equals a + √b. What is a + √b?"
+        loading="lazy"
+      />
       <figcaption>
         <a class="text-link" href="/past-tests/problems"
           >See more past problems <Arrow /></a
@@ -717,7 +721,7 @@
       padding: 13px 16px;
     }
     .visual {
-      width: 36vw;
+      width: 34vw;
     }
     .archive h2 {
       font-size: 30px;

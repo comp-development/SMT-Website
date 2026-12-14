@@ -1,6 +1,6 @@
 <script>
   import { tests, archives } from '$lib/archive'
-  import { current, mini } from '$lib/editions'
+  import { current, editions } from '$lib/editions'
   import Arrow from './Arrow.svelte'
   import Intro from './Intro.svelte'
   const descriptions = {
@@ -53,10 +53,17 @@
             >
           {/each}
         </div>
-        {#if archive.year === mini.year}<img
-            src={mini.crest}
-            alt="SM3 2026"
-          />{/if}
+        {#if editions.SMT[archive.year]}
+          <img
+            src={editions.SMT[archive.year].poster}
+            alt={editions.SMT[archive.year].alt}
+          />
+        {:else if editions.SM3[archive.year]}
+          <img
+            src={editions.SM3[archive.year].crest}
+            alt="SM3 {archive.year}"
+          />
+        {/if}
       </div>
     {/each}
   </section>
@@ -86,7 +93,7 @@
   }
   .years {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
     gap: 12px;
   }
   .years a {
@@ -149,7 +156,7 @@
       width: 54px;
     }
     .years {
-      grid-template-columns: repeat(auto-fit, minmax(85px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(85px, 1fr));
       gap: 8px;
     }
     .years a {

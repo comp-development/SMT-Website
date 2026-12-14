@@ -26,6 +26,18 @@
       return cells
     })
   }
+  // On narrow screens, keep every activity next to its time and audience.
+  function activities(row, headers) {
+    const all = new Set(row.slice(2))
+    if (all.size === 1) return [['', row[2]]]
+    return [...new Set(headers.slice(2))].map((audience) => {
+      const choices = row.filter((_, i) => headers[i] === audience)
+      return [audience, [...new Set(choices)].join(' · ')]
+    })
+  }
+  $: [headers, ...entries] = data
+  $: schedule = headers[0] === 'Event'
+  $: registration = headers[0] === 'Step'
   $: rows = merge(data)
 </script>
 
@@ -52,7 +64,138 @@
   </table>
 </div>
 
+<div class="agenda" role="region" aria-label={label}>
+  {#if schedule}
+    {#each entries as row, i}
+      {#if row[0] !== data[i][0]}
+        <div class="session">
+          {@html row[0].replace('Social<br>Events', 'Social Events')}
+        </div>
+      {/if}
+      <div class="slot">
+        <div class="time">
+          {row[1]}{#if headers[1].includes('PDT') && row[1].includes(':')}
+            PDT{/if}
+        </div>
+        <div>
+          {#each activities(row, headers) as [audience, activity]}
+            <div class="activity">
+              {#if audience}<strong>{audience}</strong>{/if}{@html activity}
+            </div>
+          {/each}
+        </div>
+      </div>
+    {/each}
+  {:else if registration}
+    {#each headers.slice(1) as audience, column}
+      <div class="session">{audience}</div>
+      <ol>
+        {#each entries as step}
+          <li>{@html step[column + 1]}</li>
+        {/each}
+      </ol>
+    {/each}
+  {:else}
+    {#each entries as [group, name, summary, questions, duration, weight], i}
+      {#if group !== data[i][0]}
+        <div class="session">
+          <strong>{group}</strong> · {weight} of team score
+        </div>
+      {/if}
+      <div class="round">
+        {#if name !== group}<strong>{name}</strong>{/if}
+        <div>{@html summary.replaceAll('&nbsp|&nbsp', ' · ')}</div>
+        <dl>
+          <div>
+            <dt>Questions</dt>
+            <dd>{@html questions}</dd>
+          </div>
+          <div>
+            <dt>Duration</dt>
+            <dd>{duration.replace("'", ' min')}</dd>
+          </div>
+        </dl>
+      </div>
+    {/each}
+  {/if}
+</div>
+
 <style>
+  .agenda {
+    display: none;
+  }
+  @media (max-width: 740px) {
+    .scroll {
+      display: none;
+    }
+    .agenda {
+      display: block;
+      border: var(--edge);
+      border-radius: 15px;
+      overflow: hidden;
+      font-size: 16px;
+    }
+    .session {
+      padding: 16px;
+      background: var(--ink);
+      color: var(--paper);
+    }
+    .round {
+      padding: 16px;
+    }
+    .round + .round {
+      border-top: 1px solid var(--line);
+    }
+    .round strong,
+    .session strong {
+      font: 800 21px/1.1 var(--serif);
+    }
+    .round dl {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 12px 0 0;
+    }
+    .round dt {
+      font-weight: 700;
+    }
+    .round dd {
+      margin: 0;
+    }
+    ol {
+      padding: 0 16px 0 36px;
+    }
+    .session :global(font) {
+      font: 800 22px/1.1 var(--serif) !important;
+      letter-spacing: -0.02em;
+    }
+    .session :global(i) {
+      font-size: 15px !important;
+    }
+    .slot {
+      display: grid;
+      grid-template-columns: 30% 1fr;
+      gap: 12px;
+      line-height: 1.4;
+      padding: 16px 14px;
+    }
+    .slot + .slot {
+      border-top: 1px solid var(--line);
+    }
+    .time {
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .activity strong {
+      display: block;
+      font-size: 14px;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .activity + .activity {
+      margin-top: 10px;
+    }
+  }
   .scroll {
     overflow: auto;
     border: var(--edge);
