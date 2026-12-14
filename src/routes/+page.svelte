@@ -211,7 +211,7 @@
     </p>
     <a class="text-link" href={mini.url}>Explore SM3 {mini.year} <Arrow /></a>
   </div>
-  <img src={mini.sticker} class="bone" alt="SM3 fossil drawing" />
+  <img src={mini.fossil} class="bone" alt="" />
 </div>
 
 <section class="about band">
