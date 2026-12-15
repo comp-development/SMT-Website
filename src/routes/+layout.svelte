@@ -2,6 +2,7 @@
   import '../app.css'
   import Header from '$lib/header/Header.svelte'
   import Newsletter from '$lib/components/Newsletter.svelte'
+  import SocialHead from '$lib/components/SocialHead.svelte'
   import { current, mini } from '$lib/editions'
   let newsletter
   function subscribe() {
@@ -9,6 +10,7 @@
   }
 </script>
 
+<SocialHead />
 <div
   class="site"
   style:--ink={current.ink}

@@ -1,0 +1,129 @@
+{
+  "siteName": "Stanford Math Tournament",
+  "/": {
+    "title": "Stanford Math Tournament",
+    "description": "Stanford Math Tournament [SMT] is a high school contest designed around values of collaboration, love for mathematics, and fun.",
+    "image": "/social/home-2027.png",
+    "alt": "Stanford Math Tournament 2027 with the SMT monogram and dinosaur poster artwork"
+  },
+  "/competitions/smt-2027": {
+    "title": "SMT 2027 at Stanford",
+    "description": "In-person SMT 2027 at Stanford for US high schoolers in teams of 5 to 6. Check eligibility, test formats, and FAQs before applications open.",
+    "image": "/social/smt-2027.png",
+    "alt": "SMT 2027 with the SMT monogram and dinosaur poster artwork"
+  },
+  "/competitions/smt-2027-online": {
+    "title": "SMT 2027 Online",
+    "description": "Online SMT 2027 for high school and younger students worldwide in teams of 5 to 6. Check test formats, proctoring rules, and FAQs.",
+    "image": "/social/smt-2027-online.png",
+    "alt": "SMT 2027 Online with the SMT monogram and dinosaur poster artwork"
+  },
+  "/competitions/smt-2026": {
+    "title": "SMT 2026 at Stanford",
+    "description": "SMT 2026 took place April 17–18, 2026 at Stanford University for US high school teams. View the archived schedule, round formats, FAQs, and results.",
+    "image": "/social/smt-2026.png",
+    "alt": "SMT 2026 title with the SMT monogram"
+  },
+  "/competitions/smt-2026-online": {
+    "title": "SMT 2026 Online",
+    "description": "SMT 2026 Online took place April 19, 2026 for high school and younger students worldwide. View the archived schedule, test formats, rules, and FAQs.",
+    "image": "/social/smt-2026-online.png",
+    "alt": "SMT 2026 Online title with the SMT monogram"
+  },
+  "/competitions/sm3-2026": {
+    "title": "Stanford Mini Math Meet 2026 · SMT",
+    "description": "SM3 2026 took place November 7, 2026 at Stanford University for US middle school teams of four, featuring Bingo, Hidden Gems, and the Puzzlehunt.",
+    "image": "/social/sm3-2026.png",
+    "alt": "SM3 2026 with the SMT monogram and SM3 fossil illustration"
+  },
+  "/competitions/archive/smt-2025": {
+    "title": "SMT 2025 at Stanford",
+    "description": "SMT 2025 was held April 11–12, 2025 at Stanford University for US high school teams of 5 to 6. View the archived timeline, schedule, and test info.",
+    "image": "/social/smt-2025.png",
+    "alt": "SMT 2025 title with the SMT monogram"
+  },
+  "/competitions/archive/smt-2025-online": {
+    "title": "SMT 2025 Online",
+    "description": "SMT 2025 Online was held April 13, 2025 for high school and younger students worldwide in teams of 6 to 8, with archived schedule and test details.",
+    "image": "/social/smt-2025-online.png",
+    "alt": "SMT 2025 Online title with the SMT monogram"
+  },
+  "/competitions/archive/sm3-2025": {
+    "title": "Stanford Mini Math Meet 2025 · SMT",
+    "description": "The inaugural SM3 took place October 25, 2025 at Stanford University for US middle school teams of four, with the Treelay Round and Puzzlehunt.",
+    "image": "/social/sm3-2025.png",
+    "alt": "SM3 2025 title with the SMT monogram"
+  },
+  "/competitions/archive/smt-2024": {
+    "title": "SMT 2024 at Stanford",
+    "description": "SMT 2024 was held April 12–13, 2024 at Stanford University for US high school teams of 5 to 6. View the archived schedule, test info, and FAQs.",
+    "image": "/social/smt-2024.png",
+    "alt": "SMT 2024 title with the SMT monogram"
+  },
+  "/competitions/archive/smt-2024-online": {
+    "title": "SMT 2024 Online",
+    "description": "SMT 2024 Online was held April 14, 2024 for high school and younger students worldwide in teams of 6 to 8, with archived schedule and test details.",
+    "image": "/social/smt-2024-online.png",
+    "alt": "SMT 2024 Online title with the SMT monogram"
+  },
+  "/our-team": {
+    "title": "Our team · SMT",
+    "description": "Meet the Stanford students behind SMT and SM3 across Tournament Development, Problem Writing, Technology, and Leadership Emeritus.",
+    "image": "/social/our-team.png",
+    "alt": "Our team with the SMT monogram and framed fossil illustrations"
+  },
+  "/partners": {
+    "title": "Partners · SMT",
+    "description": "Sponsors and partner organizations that help run SMT, including Mustang Math, Berkeley Math Tournament, ContestDojo, and Atomic Grader.",
+    "image": "/social/partners.png",
+    "alt": "Partners with the SMT monogram and framed fossil illustrations"
+  },
+  "/past-tests": {
+    "title": "Past tests and solutions · SMT",
+    "description": "Browse official SMT, ASMT, and SM3 problems, solutions, and tiebreakers spanning 2011 to 2025, along with past tournament guides and results.",
+    "image": "/social/past-tests.png",
+    "alt": "Past tests with the SMT monogram and framed fossil illustrations"
+  },
+  "/past-tests/problems": {
+    "title": "Past problems and solutions · SMT",
+    "description": "Browse past SMT, ASMT, and SM3 problems, solutions, and tiebreakers by year from 2011 to 2025, organized by round for practice and study.",
+    "image": "/social/problems.png",
+    "alt": "Past problems with the SMT monogram and framed fossil illustrations"
+  },
+  "/past-tests/results": {
+    "title": "Past results · SMT",
+    "description": "Published results from past Stanford Math Tournaments, including SMT 2026, SMT 2023, SMT 2023 Online, SMT 2022, and SMT 2022 International.",
+    "image": "/social/results.png",
+    "alt": "Past results with the SMT monogram and framed fossil illustrations"
+  },
+  "/past-tests/[tournament]/[year]": {
+    "title": "{tournament} {year} past problems · SMT",
+    "description": "Official {tournament} {year} problems and solutions from the Stanford Math Tournament archive, organized by round for practice and study.",
+    "image": "/social/problems-{tournament}-{year}.png",
+    "alt": "{tournament} {year} Past problems title with the SMT monogram"
+  },
+  "/puzzlehunt": {
+    "title": "Puzzlehunt · SMT",
+    "description": "Play the 2025 SMT Puzzlehunt online. Stanford Math Tournament runs puzzlehunts the Friday before SMT, during SM3, and at Stanford Admit Weekend.",
+    "image": "/social/puzzlehunt.png",
+    "alt": "Puzzlehunt with the SMT monogram and framed fossil illustrations"
+  },
+  "/redirect": {
+    "title": "Redirect · SMT",
+    "description": "Fallback page for legacy SMT links, with direct paths to the Stanford Math Tournament homepage and the past problems archive.",
+    "image": "/social/home-2027.png",
+    "alt": "Stanford Math Tournament 2027 with the SMT monogram and dinosaur poster artwork"
+  },
+  "/register": {
+    "title": "SMT 2027 registration",
+    "description": "SMT 2027 campus applications and online registration are not open yet. Review format and eligibility details and join the mailing list for updates.",
+    "image": "/social/register.png",
+    "alt": "SMT 2027 registration with the SMT monogram and dinosaur poster artwork"
+  },
+  "/rules": {
+    "title": "SMT rules",
+    "description": "Official SMT policies covering test topics, round scoring, awards, protests, the Stanford Honor Code, required answer formats, and math notation.",
+    "image": "/social/rules.png",
+    "alt": "SMT rules with the SMT monogram and framed fossil illustrations"
+  }
+}
